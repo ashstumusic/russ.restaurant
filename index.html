@@ -351,6 +351,7 @@
        random review's card overlap it, since position:absolute
        elements don't count toward the flex container's height. */
     .hero-edge {
+      position: relative; z-index: 2;
       flex-shrink: 0;
       width: 26px; height: 26px;
       margin: 16px auto 16px;
@@ -728,7 +729,7 @@
       .hero-bg { transform: scale(1.15) translateX(-5%) translateY(-6%); }
       .hero-sign { margin-bottom: 0.5rem; }
       .hero-badge { margin-bottom: 0.6rem; }
-      .hero-sub { margin-bottom: 0; font-size: 0.7rem; line-height: 1.5; }
+      .hero-sub { margin-bottom: 0; font-size: 0.8rem; line-height: 1.5; }
       .featured-review { margin-top: 0.85rem; padding: 0.9rem 1.1rem; }
       .fr-text { line-height: 1.55; }
       .hero-edge { margin: 6px auto; }
