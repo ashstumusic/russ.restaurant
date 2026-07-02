@@ -208,7 +208,8 @@
 
     /* ── HERO ── */
     .hero {
-      min-height: 100vh; min-height: 100svh;
+      min-height: calc(100vh - var(--cta-bar-h));
+      min-height: calc(100svh - var(--cta-bar-h));
       display: flex; flex-direction: column;
       align-items: center; justify-content: flex-start;
       position: relative; overflow: hidden;
@@ -588,78 +589,67 @@
       background: var(--parchment);
       border-top: 1px solid var(--rule);
     }
-    /* Three-column footer creates a proper informational anchor —
-       a user landing at the bottom has everything they need to act. */
+    /* Pared down to logo, tagline and copyright only - hours/address/
+       phone all live in the Essentials section above, no need to
+       repeat them at the bottom of the page. */
     .foot-top {
       max-width: var(--wide); margin: 0 auto;
-      display: grid; grid-template-columns: 1.3fr 1fr 1fr;
-      gap: var(--space-5);
-      padding: var(--space-5) var(--gutter) 3rem;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+      padding: 2.5rem var(--gutter) 1.5rem;
       border-bottom: 1px solid var(--rule);
     }
-    .foot-head {
-      display: flex; align-items: center; gap: 0.4rem;
-      font-size: var(--fs-eyebrow); font-weight: 700;
-      letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--ember);
-      margin-bottom: 1rem;
-    }
-    .foot-head svg { width: 12px; height: 12px; fill: var(--ember); flex-shrink: 0; }
     /* Half the hero-sign's max-width (min(500px,78vw)) — same mark,
        smaller scale, closing the page with the exact sign it opened with. */
-    .foot-logo { max-width: min(250px, 39vw); height: auto; margin-bottom: 0.85rem; display: block; }
+    .foot-logo { max-width: min(250px, 39vw); height: auto; margin: 0 auto 0.85rem; display: block; }
     .foot-blurb {
       font-family: 'Inter', sans-serif;
       font-size: var(--fs-sm); font-style: italic;
       color: var(--ash);
       line-height: 1.75;
     }
-    .foot-hours { list-style: none; }
-    .foot-hours li {
-      display: flex; justify-content: space-between;
-      font-size: var(--fs-xs);
-      color: var(--ink);
-      padding: 0.3rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .foot-hours li:last-child { border-bottom: none; }
-    .foot-address {
-      font-style: normal;
-      font-size: var(--fs-sm); line-height: 1.8;
-      color: var(--ink);
-      margin-bottom: 0.85rem;
-    }
-    .foot-phone {
-      display: block;
-      font-family: 'Inter', sans-serif;
-      font-size: 1.4rem; font-weight: 800;
-      color: var(--ember); text-decoration: none;
-      letter-spacing: -0.01em;
-      transition: color 0.2s;
-    }
-    .foot-phone:hover { color: var(--ember-deep); }
     .foot-bottom {
       text-align: center;
-      padding: 1.25rem var(--gutter);
+      padding: 1rem var(--gutter);
     }
     .foot-copy { font-size: var(--fs-xs); color: var(--ash); }
-    .foot-copy a { color: var(--ember); text-decoration: none; transition: color 0.2s; }
-    .foot-copy a:hover { color: var(--ember-deep); }
 
 
-    /* Desktop users have the nav's "Call Now" link a click away and a
-       mouse to reach it with, so the sticky bar stays hidden there —
-       it would just be redundant chrome. See the consolidated mobile
-       block below for where it turns on. */
-    .cta-bar { display: none; }
+    /* Persistent quick-action bar - same three actions (call,
+       directions, leave a review) reachable from anywhere on the
+       page, on every viewport size, without scrolling back to the
+       nav or hunting through a section. */
+    body { padding-bottom: var(--cta-bar-h); }
+    .cta-bar {
+      display: flex;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      height: var(--cta-bar-h);
+      z-index: 1001;
+      box-shadow: 0 -4px 20px rgba(24,18,14,0.18);
+    }
+    .cta-bar-btn {
+      flex: 1;
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      font-family: inherit; font-size: var(--fs-sm); font-weight: 700;
+      text-decoration: none; color: #fff;
+    }
+    .cta-bar-btn svg { width: 18px; height: 18px; fill: currentColor; }
+    .cta-bar-btn--call { background: var(--ember); }
+    .cta-bar-btn--call:active, .cta-bar-btn--call:hover { background: var(--ember-deep); }
+    .cta-bar-btn--directions { background: var(--ink); }
+    .cta-bar-btn--directions:active, .cta-bar-btn--directions:hover { background: #000; }
+    .cta-bar-btn--reviews {
+      background: var(--teal);
+      font-size: 0.78rem; gap: 0.35rem;
+      white-space: nowrap;
+    }
+    .cta-bar-btn--reviews:active, .cta-bar-btn--reviews:hover { background: var(--teal-deep); }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .ess-grid { grid-template-columns: 1fr 1fr; }
       .menu-cols { grid-template-columns: 1fr; }
       .m-wide { grid-column: auto; }
-      .foot-top { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
-      .foot-top > :first-child { grid-column: 1 / -1; }
     }
 
     /* Single mobile breakpoint — this used to be two separate
@@ -701,21 +691,15 @@
 
       /* Hero — condensed spacing (desktop paddings/margins were tuned
          for a much taller viewport and pushed the review card past
-         the fold), plus a height that ends exactly where the sticky
-         CTA bar begins instead of extending behind it and hiding the
-         arrow under the buttons. justify-content: center overrides
-         the base flex-start — on a phone-height viewport content
-         nearly fills the box so this barely moves anything, but on a
-         taller mobile-width viewport (a resized desktop window, or a
-         tall phone) it was leaving all the leftover space as one
-         dead gap between the review card and the arrow instead of
+         the fold). justify-content: center overrides the base
+         flex-start — on a phone-height viewport content nearly fills
+         the box so this barely moves anything, but on a taller
+         mobile-width viewport (a resized desktop window, or a tall
+         phone) it was leaving all the leftover space as one dead gap
+         between the review card and the arrow instead of
          distributing it, since flex-start pins content to the top
          with nothing below to absorb the slack. */
-      .hero {
-        min-height: calc(100vh - var(--cta-bar-h));
-        min-height: calc(100svh - var(--cta-bar-h));
-        justify-content: center;
-      }
+      .hero { justify-content: center; }
       .hero-content { padding: 4.5rem var(--gutter) 1.5rem; }
       .hero-bg { transform: scale(1.35) translateX(-10%) translateY(-20%); }
       .hero-sign { margin-bottom: 0.75rem; }
@@ -723,39 +707,9 @@
       .hero-sub { margin-bottom: 0; font-size: 0.85rem; line-height: 1.6; }
       .featured-review { margin-top: 1.1rem; padding: 1.1rem 1.25rem; }
 
-      /* Sticky CTA bar — the mobile replacement for the nav's Call
-         Now link; two big, thumb-width targets, always present. */
-      body { padding-bottom: var(--cta-bar-h); }
-      .cta-bar {
-        display: flex;
-        position: fixed; bottom: 0; left: 0; right: 0;
-        height: var(--cta-bar-h);
-        z-index: 1001;
-        box-shadow: 0 -4px 20px rgba(24,18,14,0.18);
-      }
-      .cta-bar-btn {
-        flex: 1;
-        display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-        font-family: inherit; font-size: var(--fs-sm); font-weight: 700;
-        text-decoration: none; color: #fff;
-      }
-      .cta-bar-btn svg { width: 18px; height: 18px; fill: currentColor; }
-      .cta-bar-btn--call { background: var(--ember); }
-      .cta-bar-btn--call:active { background: var(--ember-deep); }
-      .cta-bar-btn--directions { background: var(--ink); }
-      .cta-bar-btn--directions:active { background: #000; }
-      .cta-bar-btn--reviews {
-        background: var(--teal);
-        font-size: 0.78rem; gap: 0.35rem;
-        white-space: nowrap;
-      }
-      .cta-bar-btn--reviews:active { background: var(--teal-deep); }
-
       /* Grids collapse to one column on mobile */
       .ess-grid { grid-template-columns: 1fr; gap: var(--space-4); }
       .reviews-grid { grid-template-columns: 1fr; }
-      .foot-top { grid-template-columns: 1fr; gap: 2rem; }
-      .foot-top > :first-child { grid-column: auto; }
     }
     @media (max-width: 480px) {
       .hero-sign { max-width: 88vw; }
@@ -767,13 +721,12 @@
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
-<!-- Mobile-only sticky action bar. Most visitors arriving on a phone
-     want to do exactly one of two things: call, or get directions.
-     Fitts's Law says a persistent, thumb-reachable target beats
-     asking users to scroll back up to the nav — this removes a step
-     from the highest-intent action on the page. Hidden on desktop
-     via the .cta-bar media query below; body gets bottom padding on
-     mobile so it never covers content. -->
+<!-- Persistent sticky action bar, shown on every viewport size. Most
+     visitors want to do one of three things: call, get directions,
+     or check reviews. Fitts's Law says a persistent, reachable
+     target beats asking users to scroll back up to the nav — this
+     removes a step from the highest-intent actions on the page.
+     Body gets bottom padding so it never covers content. -->
 <div class="cta-bar" role="navigation" aria-label="Quick actions">
   <a href="tel:9182017000" class="cta-bar-btn cta-bar-btn--call" aria-label="Call Russ Restaurant: 918-201-7000">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.01l-2.2 2.21z"/></svg>
@@ -1087,35 +1040,14 @@
 
 <footer>
   <div class="foot-top">
-    <div>
-      <picture>
-        <source srcset="Images/Russ.Sign.webp" type="image/webp">
-        <img src="Images/Russ.Sign.png" alt="Russ Restaurant, Good Home Cooking" class="foot-logo" width="1484" height="582">
-      </picture>
-      <p class="foot-blurb">Hand-breaded catfish, fried chicken, and chicken-fried steaks.</p>
-    </div>
-    <div>
-      <span class="foot-head">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.41l4.29 4.3-1.42 1.41L11 13V7h2z"/></svg>
-        Hours
-      </span>
-      <ul class="foot-hours">
-        <li><span>Mon – Thu &amp; Sat</span><span>11 AM – 8:30 PM</span></li>
-        <li><span>Friday</span><span>11 AM – 9 PM</span></li>
-        <li><span>Sunday</span><span>Closed</span></li>
-      </ul>
-    </div>
-    <div>
-      <span class="foot-head">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
-        Visit Us
-      </span>
-      <address class="foot-address">609 E. Cherokee St<br>Wagoner, OK 74467</address>
-      <a href="tel:9182017000" class="foot-phone">(918) 201-7000</a>
-    </div>
+    <picture>
+      <source srcset="Images/Russ.Sign.webp" type="image/webp">
+      <img src="Images/Russ.Sign.png" alt="Russ Restaurant, Good Home Cooking" class="foot-logo" width="1484" height="582">
+    </picture>
+    <p class="foot-blurb">Hand-breaded catfish, fried chicken, and chicken-fried steaks.</p>
   </div>
   <div class="foot-bottom">
-    <p class="foot-copy">&copy; Russ Restaurant <span id="yr">2026</span> &middot; <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467" data-apple-href="https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving" target="_blank" rel="noopener" class="auto-directions">Get Directions</a></p>
+    <p class="foot-copy">&copy; Russ Restaurant <span id="yr">2026</span></p>
   </div>
 </footer>
 
