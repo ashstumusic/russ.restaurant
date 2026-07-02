@@ -332,17 +332,21 @@
       color: rgba(246,241,229,0.35);
     }
 
-    /* Scalloped ticket edge — swaps the flat fade for a die-cut card
-       silhouette (postage-stamp / ticket-stub perforation). It's the
-       single biggest "a designer touched this" signal in the hero,
-       and it borrows the physical-ticket cue that fits a place people
-       have been driving to for years. Pure CSS radial-gradient tiling,
-       no image asset. */
+    /* Simple downward arrow instead of a scalloped/die-cut edge — a
+       plain flat boundary where the hero ends, plus one small,
+       unambiguous "scroll for more" cue rather than a decorative
+       silhouette. */
     .hero-edge {
-      position: absolute; bottom: 0; left: 0; right: 0;
-      height: 34px; z-index: 3;
-      background: radial-gradient(circle at 17px 34px, transparent 17px, var(--parchment) 18px) repeat-x;
-      background-size: 34px 34px;
+      position: absolute; bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 3; width: 26px; height: 26px;
+      color: rgba(246,241,229,0.55);
+      pointer-events: none;
+    }
+    .hero-edge svg {
+      width: 100%; height: 100%;
+      fill: none; stroke: currentColor;
+      stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
 
 
@@ -883,7 +887,9 @@
       <cite class="fr-byline" id="fr-byline"></cite>
     </blockquote>
   </div>
-  <div class="hero-edge"></div>
+  <div class="hero-edge" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
 </header>
 
 <main id="main-content">
