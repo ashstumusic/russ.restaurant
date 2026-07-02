@@ -630,9 +630,14 @@
     .review-date { color: var(--ash); font-weight: 400; margin-left: 0.25rem; }
 
 
-    /* ── FOOTER ── */
+    /* ── FOOTER ──
+       Same cream-back/crimson-overlay treatment as the scrolled nav
+       bar, instead of a solid red block — the two "chrome" pieces of
+       the page (the bar that opens it, the bar that closes it) now
+       read as one system. */
     footer {
-      background: var(--ember);
+      background: var(--parchment);
+      border-top: 1px solid var(--rule);
     }
     /* Three-column footer creates a proper informational anchor —
        a user landing at the bottom has everything they need to act. */
@@ -641,54 +646,54 @@
       display: grid; grid-template-columns: 1.3fr 1fr 1fr;
       gap: 4rem;
       padding: 4rem var(--gutter) 3rem;
-      border-bottom: 1px solid rgba(246,241,229,0.1);
+      border-bottom: 1px solid var(--rule);
     }
     .foot-head {
       display: flex; align-items: center; gap: 0.4rem;
       font-size: 0.68rem; font-weight: 700;
       letter-spacing: 0.18em; text-transform: uppercase;
-      color: rgba(246,241,229,0.45);
+      color: var(--ember);
       margin-bottom: 1rem;
     }
-    .foot-head svg { width: 12px; height: 12px; fill: rgba(246,241,229,0.45); flex-shrink: 0; }
+    .foot-head svg { width: 12px; height: 12px; fill: var(--ember); flex-shrink: 0; }
     .foot-logo { height: 64px; width: auto; margin-bottom: 0.85rem; display: block; }
     .foot-blurb {
       font-family: 'Inter', sans-serif;
       font-size: 0.88rem; font-style: italic;
-      color: rgba(246,241,229,0.45);
+      color: var(--ash);
       line-height: 1.75;
     }
     .foot-hours { list-style: none; }
     .foot-hours li {
       display: flex; justify-content: space-between;
       font-size: 0.83rem;
-      color: rgba(246,241,229,0.65);
+      color: var(--ink);
       padding: 0.3rem 0;
-      border-bottom: 1px solid rgba(246,241,229,0.07);
+      border-bottom: 1px solid var(--rule);
     }
     .foot-hours li:last-child { border-bottom: none; }
     .foot-address {
       font-style: normal;
       font-size: 0.9rem; line-height: 1.8;
-      color: rgba(246,241,229,0.65);
+      color: var(--ink);
       margin-bottom: 0.85rem;
     }
     .foot-phone {
       display: block;
       font-family: 'Inter', sans-serif;
       font-size: 1.4rem; font-weight: 800;
-      color: var(--parchment); text-decoration: none;
+      color: var(--ember); text-decoration: none;
       letter-spacing: -0.01em;
       transition: color 0.2s;
     }
-    .foot-phone:hover { color: rgba(246,241,229,0.75); }
+    .foot-phone:hover { color: var(--ember-deep); }
     .foot-bottom {
       text-align: center;
       padding: 1.25rem var(--gutter);
     }
-    .foot-copy { font-size: 0.78rem; color: rgba(246,241,229,0.3); }
-    .foot-copy a { color: rgba(246,241,229,0.45); text-decoration: none; transition: color 0.2s; }
-    .foot-copy a:hover { color: rgba(246,241,229,0.75); }
+    .foot-copy { font-size: 0.78rem; color: var(--ash); }
+    .foot-copy a { color: var(--ember); text-decoration: none; transition: color 0.2s; }
+    .foot-copy a:hover { color: var(--ember-deep); }
 
 
     /* ── STICKY MOBILE CTA BAR ──
