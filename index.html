@@ -650,15 +650,7 @@
       margin-bottom: 1rem;
     }
     .foot-head svg { width: 12px; height: 12px; fill: rgba(246,241,229,0.45); flex-shrink: 0; }
-    .foot-name {
-      font-family: var(--display);
-      text-transform: uppercase;
-      font-size: 1.6rem; font-weight: 400;
-      letter-spacing: 0.01em;
-      color: var(--parchment);
-      text-shadow: 0.04em 0.04em 0 var(--ink);
-      margin-bottom: 0.65rem; display: block;
-    }
+    .foot-logo { height: 64px; width: auto; margin-bottom: 0.85rem; display: block; }
     .foot-blurb {
       font-family: 'Inter', sans-serif;
       font-size: 0.88rem; font-style: italic;
@@ -1132,7 +1124,10 @@
 <footer>
   <div class="foot-top">
     <div>
-      <span class="foot-name">Russ Restaurant</span>
+      <picture>
+        <source srcset="Images/Russ.Icon.webp" type="image/webp">
+        <img src="Images/Russ.Icon.png" alt="Russ Restaurant" class="foot-logo" width="180" height="180">
+      </picture>
       <p class="foot-blurb">Family-run comfort food on Cherokee Street. Hand-breaded, fried to order, served with sides made from scratch.</p>
     </div>
     <div>
