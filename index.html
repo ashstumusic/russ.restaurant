@@ -396,18 +396,20 @@
     /* Friday gets teal — a meaningful visual reward for the detail-oriented user */
     .hours-list .friday { font-weight: 700; color: var(--teal); }
 
+    /* The address itself is the directions link now — no separate
+       "Get Directions" line underneath. A dotted underline (rather
+       than solid, and not the teal link color) hints it's clickable
+       without making it read as a normal blue-link, since it still
+       needs to read primarily as an address. */
     .ess-address {
+      display: inline-block;
       font-size: 0.95rem; line-height: 1.85;
       margin-bottom: 1rem; color: var(--ink);
-    }
-    .map-links { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
-    .map-link {
-      font-size: 0.83rem; font-weight: 600; color: var(--teal);
       text-decoration: none;
-      border-bottom: 1px solid rgba(74,158,151,0.3);
-      transition: border-color 0.2s;
+      border-bottom: 1px dotted var(--rule);
+      transition: border-color 0.2s, color 0.2s;
     }
-    .map-link:hover { border-color: var(--teal); }
+    .ess-address:hover { color: var(--crimson); border-bottom-color: var(--crimson); }
 
     /* Phone number is a conversion point — make it feel like a dial,
        not a piece of metadata */
@@ -910,10 +912,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></svg>
           Location
         </div>
-        <p class="ess-address">609 E. Cherokee St<br>Wagoner, OK 74467</p>
-        <div class="map-links">
-          <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467/@35.9597679,-95.3724549,17z/data=!4m17!1m7!3m6!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2sRuss+Restaurant!8m2!3d35.9597679!4d-95.36988!16s%2Fg%2F11c0pxb58g!4m8!1m0!1m5!1m1!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2m2!1d-95.3698783!2d35.9597059!3e0?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" data-apple-href="https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving" target="_blank" rel="noopener" class="map-link auto-directions">Get Directions</a>
-        </div>
+        <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467/@35.9597679,-95.3724549,17z/data=!4m17!1m7!3m6!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2sRuss+Restaurant!8m2!3d35.9597679!4d-95.36988!16s%2Fg%2F11c0pxb58g!4m8!1m0!1m5!1m1!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2m2!1d-95.3698783!2d35.9597059!3e0?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" data-apple-href="https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving" target="_blank" rel="noopener" class="ess-address auto-directions" aria-label="Get directions to Russ Restaurant, 609 E. Cherokee St, Wagoner, OK 74467">609 E. Cherokee St<br>Wagoner, OK 74467</a>
       </div>
       <div class="ess-block">
         <div class="ess-block-head">
