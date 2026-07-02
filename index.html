@@ -815,11 +815,12 @@
       .hero-sub { margin-bottom: 0; }
       .featured-review { margin-top: 1.1rem; padding: 1.1rem 1.25rem; }
       /* min-height: 100vh was forcing the hero to fill the entire
-         screen even after the padding/margin trims above — on an
-         844px phone the actual content ended at 748px, leaving ~96px
-         of dead space before the bottom edge. Let content set the
-         height instead so the edge sits right after the review card. */
-      .hero { min-height: 0; }
+         screen even after the padding/margin trims above, leaving
+         ~96px of dead space before the bottom edge. Dropping the
+         floor to 0 fixed that but overcorrected — the hero lost its
+         full-bleed photo presence entirely. A shorter floor keeps
+         the photo prominent while trimming most of the dead space. */
+      .hero { min-height: 80vh; min-height: 80svh; }
     }
     @media (max-width: 480px) {
       .hero-sign { max-width: 88vw; }
