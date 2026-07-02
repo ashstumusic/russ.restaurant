@@ -262,6 +262,13 @@
       line-height: 1.8;
       max-width: 420px;
     }
+    /* On desktop the 420px column was wrapping this (now longer)
+       tagline into four choppy short lines despite acres of unused
+       width on either side. Give it more room so it settles into a
+       more natural two-to-three-line paragraph. */
+    @media (min-width: 641px) {
+      .hero-sub { max-width: 560px; }
+    }
 
     /* Featured review sits at the bottom of the hero, styled as a
        distinct card rather than loose text — it's evidence, and
@@ -285,6 +292,15 @@
     .fr-source svg:first-child { width: 14px; height: 14px; }
     .fr-stars { display: flex; gap: 3px; }
     .fr-stars svg { width: 12px; height: 12px; fill: var(--amber); }
+    /* The review text is picked randomly on load and its length varies
+       roughly 2x between the shortest and longest of the six quotes.
+       Left alone, that made the featured-review card change height on
+       every page load, which pushed the scalloped edge and everything
+       below it up or down — the whole page "bounced." Clamping to a
+       fixed number of lines (with a matching min-height so short
+       quotes don't shrink the box either) makes the card's height
+       constant regardless of which quote gets picked, while
+       everything else in the hero stays exactly where it's drawn. */
     .fr-text {
       font-family: 'Inter', sans-serif;
       font-size: clamp(1rem, 2.2vw, 1.22rem);
@@ -292,9 +308,18 @@
       color: rgba(246,241,229,0.82);
       line-height: 1.7;
       margin: 0 0 0.9rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 6.8em;
     }
+    /* Opening quote only — the closing one would sometimes get cut off
+       by the browser's own truncation ellipsis on the longer reviews
+       now that the text is line-clamped, which looked like a stray
+       missing character. An opening quote plus a trailing "…" already
+       reads clearly as "there's more." */
     .fr-text::before { content: '\201C'; }
-    .fr-text::after  { content: '\201D'; }
     .fr-byline {
       font-size: 0.7rem;
       font-weight: 700;
