@@ -814,6 +814,12 @@
       .hero-badge { margin-bottom: 0.85rem; }
       .hero-sub { margin-bottom: 0; }
       .featured-review { margin-top: 1.1rem; padding: 1.1rem 1.25rem; }
+      /* min-height: 100vh was forcing the hero to fill the entire
+         screen even after the padding/margin trims above — on an
+         844px phone the actual content ended at 748px, leaving ~96px
+         of dead space before the bottom edge. Let content set the
+         height instead so the edge sits right after the review card. */
+      .hero { min-height: 0; }
     }
     @media (max-width: 480px) {
       .hero-sign { max-width: 88vw; }
