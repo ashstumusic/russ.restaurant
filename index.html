@@ -192,7 +192,7 @@
     .hero {
       min-height: 100vh; min-height: 100svh;
       display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
+      align-items: center; justify-content: flex-start;
       position: relative; overflow: hidden;
       background: var(--ink);
     }
@@ -296,15 +296,14 @@
     .fr-source svg:first-child { width: 14px; height: 14px; }
     .fr-stars { display: flex; gap: 3px; }
     .fr-stars svg { width: 12px; height: 12px; fill: var(--amber); }
-    /* The review text is picked randomly on load and its length varies
-       roughly 2x between the shortest and longest of the six quotes.
-       Left alone, that made the featured-review card change height on
-       every page load, which pushed the scalloped edge and everything
-       below it up or down — the whole page "bounced." Clamping to a
-       fixed number of lines (with a matching min-height so short
-       quotes don't shrink the box either) makes the card's height
-       constant regardless of which quote gets picked, while
-       everything else in the hero stays exactly where it's drawn. */
+    /* The review card sizes to its own text now — no forced min-height
+       (which left ugly empty space under short quotes) and no
+       line-clamp (which truncated the longest quote mid-sentence with
+       an ellipsis). To keep everything else on the page from bouncing
+       around as the card's height varies by review, the hero no
+       longer centers its content as one group (see .hero
+       justify-content below) — hero-content is anchored to a fixed
+       position and only the review card grows or shrinks beneath it. */
     .fr-text {
       font-family: 'Inter', sans-serif;
       font-size: clamp(1rem, 2.2vw, 1.22rem);
@@ -312,18 +311,9 @@
       color: rgba(246,241,229,0.82);
       line-height: 1.7;
       margin: 0 0 0.9rem;
-      display: -webkit-box;
-      -webkit-line-clamp: 4;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 6.8em;
     }
-    /* Opening quote only — the closing one would sometimes get cut off
-       by the browser's own truncation ellipsis on the longer reviews
-       now that the text is line-clamped, which looked like a stray
-       missing character. An opening quote plus a trailing "…" already
-       reads clearly as "there's more." */
     .fr-text::before { content: '\201C'; }
+    .fr-text::after  { content: '\201D'; }
     .fr-byline {
       font-size: 0.7rem;
       font-weight: 700;
