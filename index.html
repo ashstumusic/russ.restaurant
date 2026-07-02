@@ -645,6 +645,39 @@
     }
     .cta-bar-btn--reviews:active, .cta-bar-btn--reviews:hover { background: var(--teal-deep); }
 
+    /* Simple "here's the number" dialog for desktop, where Call Now
+       has no dialer to hand off to. */
+    .phone-modal {
+      margin: auto;
+      border: none; border-radius: var(--radius);
+      padding: 2.5rem 3rem;
+      background: var(--parchment); color: var(--ink);
+      box-shadow: 0 24px 64px rgba(24,18,14,0.35);
+      text-align: center;
+    }
+    .phone-modal::backdrop { background: rgba(18,13,10,0.6); }
+    .phone-modal-close {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      width: 32px; height: 32px; border-radius: 50%;
+      border: none; background: transparent; color: var(--ash);
+      font-size: 1.5rem; line-height: 1; cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .phone-modal-close:hover { background: rgba(24,18,14,0.08); color: var(--ink); }
+    .phone-modal-eyebrow {
+      font-size: var(--fs-eyebrow); font-weight: 700;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ember); margin-bottom: 1rem;
+    }
+    .phone-modal-number {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800;
+      color: var(--ink); text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .phone-modal-number:hover { color: var(--ember); }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
       .ess-grid { grid-template-columns: 1fr 1fr; }
@@ -1051,6 +1084,16 @@
   </div>
 </footer>
 
+<!-- Desktop has no dialer, so "Call Now" can't hand off to a phone
+     app the way it does on mobile. Instead of a dead tel: link, it
+     opens this dialog with the number large and simple to read (or
+     select and copy). -->
+<dialog class="phone-modal" id="phone-modal" aria-labelledby="phone-modal-heading">
+  <button type="button" class="phone-modal-close" id="phone-modal-close" aria-label="Close">&times;</button>
+  <p class="phone-modal-eyebrow" id="phone-modal-heading">Call Russ Restaurant</p>
+  <a href="tel:9182017000" class="phone-modal-number">(918) 201-7000</a>
+</dialog>
+
 <script>
 const nav = document.getElementById('navbar');
 const heroSign = document.querySelector('.hero-sign');
@@ -1130,10 +1173,9 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   document.getElementById('fr-byline').textContent = name + ' · Google Review';
 })();
 
-/* Every "Get Directions" link (footer + hours/location) defaults to
-   Google Maps — works everywhere, including with JS disabled — and
-   swaps to each link's own Apple Maps URL when the device is
-   actually an Apple one. One shared check instead of one per link. */
+/* The hours/location address link defaults to Google Maps — works
+   everywhere, including with JS disabled — and swaps to its own
+   Apple Maps URL when the device is actually an Apple one. */
 (function(){
   const ua = navigator.userAgent || '';
   const isApplePlatform =
@@ -1144,6 +1186,29 @@ document.getElementById('yr').textContent = new Date().getFullYear();
       link.href = link.dataset.appleHref;
     });
   }
+})();
+
+/* Desktop has no dialer to hand a tel: link off to, so the CTA
+   bar's Call Now opens a simple dialog with the number instead.
+   Detected by pointer/hover capability rather than viewport width,
+   since the bar is now shown at every width and a narrow browser
+   window on a desktop is still a desktop. */
+(function(){
+  const callBtn = document.querySelector('.cta-bar-btn--call');
+  const modal = document.getElementById('phone-modal');
+  const closeBtn = document.getElementById('phone-modal-close');
+  if (!callBtn || !modal || !closeBtn) return;
+  const isDesktop = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  callBtn.addEventListener('click', (e) => {
+    if (!isDesktop()) return;
+    e.preventDefault();
+    modal.showModal();
+  });
+  closeBtn.addEventListener('click', () => modal.close());
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.close();
+  });
 })();
 </script>
 
