@@ -814,6 +814,16 @@
       .hero-badge { margin-bottom: 0.85rem; }
       .hero-sub { margin-bottom: 0; }
       .featured-review { margin-top: 1.1rem; padding: 1.1rem 1.25rem; }
+      /* The sticky CTA bar is position:fixed over the bottom 64px of
+         the viewport. A 100vh hero extends behind it, so the arrow
+         (anchored to the hero's own bottom edge) was hidden under the
+         buttons. Subtracting the bar's height makes the hero end
+         exactly where the buttons start — still fills the entire
+         visible area above them, arrow included. */
+      .hero {
+        min-height: calc(100vh - var(--cta-bar-h));
+        min-height: calc(100svh - var(--cta-bar-h));
+      }
     }
     @media (max-width: 480px) {
       .hero-sign { max-width: 88vw; }
