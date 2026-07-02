@@ -75,7 +75,12 @@
       --linen:       #F1E2C4;
       --ink:         #120D0A;
       --amber:       #E0A526;
-      --teal:        #57B2AE;
+      /* Darkened from the logo's literal #57B2AE — that value reads
+         fine on the fish icon but only hits 2.35:1 against parchment
+         as text/focus-ring color, well under WCAG AA's 4.5:1 for text
+         and 3:1 for UI indicators. This shade keeps the same hue at
+         5.1:1. */
+      --teal:        #357371;
       --ash:         #6E5D4C;
       --rule:        rgba(18, 13, 10, 0.1);
       --section:     clamp(5rem, 10vw, 8rem);
@@ -594,6 +599,11 @@
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      /* align-items: start — grid's default stretch was forcing every
+         card in a row to match the tallest one, leaving dead empty
+         space at the bottom of shorter reviews. Cards now size to
+         their own content. */
+      align-items: start;
       gap: 1rem;
     }
     .review-card {
