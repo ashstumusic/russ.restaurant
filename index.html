@@ -495,14 +495,16 @@
       font-style: italic; padding: 0.45rem 0 0.65rem;
     }
     .m-row {
-      display: flex; align-items: baseline; gap: 0.4rem;
+      display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;
       padding: 0.42rem 0;
       border-bottom: 1px solid rgba(24,18,14,0.05);
     }
     .m-row:last-child { border-bottom: none; }
-    .m-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .m-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
     .m-block { padding: 0.42rem 0; border-bottom: 1px solid rgba(24,18,14,0.05); }
     .m-block:last-child { border-bottom: none; }
+    .m-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+    .m-price { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); white-space: nowrap; }
     .m-desc { font-size: var(--fs-xs); color: var(--ash); margin-top: 0.1rem; line-height: 1.55; }
     .m-wide { grid-column: 1 / -1; }
 
@@ -924,18 +926,18 @@
       <div class="menu-cols">
         <div class="m-cat">
           <div class="m-cat-head">Just Getting Started</div>
-          <div class="m-row"><span class="m-name">Jalape&ntilde;o Cheese Bites</span></div>
-          <div class="m-row"><span class="m-name">Fried Mushrooms</span></div>
-          <div class="m-row"><span class="m-name">Bacon Cheese Fries</span></div>
-          <div class="m-row"><span class="m-name">Fried Pickle Slices</span></div>
-          <div class="m-block"><div class="m-name">Country Fries</div><div class="m-desc">Golden fries smothered in gravy</div></div>
-          <div class="m-block"><div class="m-name">Sampler</div><div class="m-desc">Fried Mushrooms, Pickle Slices &amp; Jalape&ntilde;o Cheese Bites</div></div>
+          <div class="m-row"><span class="m-name">Jalape&ntilde;o Cheese Bites</span><span class="m-price">7.49</span></div>
+          <div class="m-row"><span class="m-name">Fried Mushrooms</span><span class="m-price">8.49</span></div>
+          <div class="m-row"><span class="m-name">Bacon Cheese Fries</span><span class="m-price">7.49</span></div>
+          <div class="m-row"><span class="m-name">Fried Pickle Slices</span><span class="m-price">7.49</span></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Country Fries</span><span class="m-price">7.49</span></div><div class="m-desc">Golden fries smothered in gravy</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Sampler</span><span class="m-price">10.49</span></div><div class="m-desc">Fried Mushrooms, Pickle Slices &amp; Jalape&ntilde;o Cheese Bites</div></div>
         </div>
         <div class="m-cat">
           <div class="m-cat-head">Salads</div>
-          <div class="m-block"><div class="m-name">Chicken Salad</div><div class="m-desc">Grilled or crispy</div></div>
-          <div class="m-row"><span class="m-name">Chef Salad</span></div>
-          <div class="m-block"><div class="m-name">Taco Salad</div><div class="m-desc">Beef or chicken</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Chicken Salad</span><span class="m-price">11.99</span></div><div class="m-desc">Grilled or crispy</div></div>
+          <div class="m-row"><span class="m-name">Chef Salad</span><span class="m-price">10.99</span></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Taco Salad</span><span class="m-price">11.99</span></div><div class="m-desc">Beef or chicken</div></div>
         </div>
       </div>
     </div>
@@ -944,27 +946,27 @@
       <div class="menu-cols">
         <div class="m-cat">
           <div class="m-cat-head">Burgers &amp; Sandwiches</div>
-          <div class="m-block"><div class="m-name">Chicken Sandwich</div><div class="m-desc">Crispy or grilled</div></div>
-          <div class="m-row"><span class="m-name">Chicken Fried Steak Sandwich</span></div>
-          <div class="m-row"><span class="m-name">Hot Ham &amp; Cheese</span></div>
-          <div class="m-row"><span class="m-name">Grilled Cheese</span></div>
-          <div class="m-row"><span class="m-name">Catfish Po'Boy</span></div>
-          <div class="m-row"><span class="m-name">BLT</span></div>
-          <div class="m-row"><span class="m-name">Bacon Grilled Cheese</span></div>
-          <div class="m-row"><span class="m-name">Club Sandwich</span></div>
-          <div class="m-row"><span class="m-name">Hamburger</span></div>
-          <div class="m-row"><span class="m-name">Cheeseburger</span></div>
-          <div class="m-row"><span class="m-name">Bacon Cheeseburger</span></div>
-          <div class="m-block"><div class="m-name">Cheeseburger 2X</div><div class="m-desc">Double meat, double cheese</div></div>
-          <div class="m-block"><div class="m-name">Bacon Cheeseburger 2X</div><div class="m-desc">Double meat, double cheese, double bacon</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Chicken Sandwich</span><span class="m-price">7.99</span></div><div class="m-desc">Crispy or grilled</div></div>
+          <div class="m-row"><span class="m-name">Chicken Fried Steak Sandwich</span><span class="m-price">8.99</span></div>
+          <div class="m-row"><span class="m-name">Hot Ham &amp; Cheese</span><span class="m-price">6.99</span></div>
+          <div class="m-row"><span class="m-name">Grilled Cheese</span><span class="m-price">5.99</span></div>
+          <div class="m-row"><span class="m-name">Catfish Po'Boy</span><span class="m-price">8.99</span></div>
+          <div class="m-row"><span class="m-name">BLT</span><span class="m-price">6.99</span></div>
+          <div class="m-row"><span class="m-name">Bacon Grilled Cheese</span><span class="m-price">7.99</span></div>
+          <div class="m-row"><span class="m-name">Club Sandwich</span><span class="m-price">9.99</span></div>
+          <div class="m-row"><span class="m-name">Hamburger</span><span class="m-price">6.99</span></div>
+          <div class="m-row"><span class="m-name">Cheeseburger</span><span class="m-price">7.99</span></div>
+          <div class="m-row"><span class="m-name">Bacon Cheeseburger</span><span class="m-price">8.99</span></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Cheeseburger 2X</span><span class="m-price">9.99</span></div><div class="m-desc">Double meat, double cheese</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Bacon Cheeseburger 2X</span><span class="m-price">10.99</span></div><div class="m-desc">Double meat, double cheese, double bacon</div></div>
         </div>
         <div class="m-cat">
           <div class="m-cat-head">Specialty Sandwiches</div>
-          <div class="m-block"><div class="m-name">American Burger</div><div class="m-desc">Two beef patties, kielbasa sausage, pepper jack &amp; BBQ sauce</div></div>
-          <div class="m-block"><div class="m-name">Patty Melt</div><div class="m-desc">Grilled onions &amp; Swiss on wheat bread</div></div>
-          <div class="m-block"><div class="m-name">Monterey Jack Chicken</div><div class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</div></div>
-          <div class="m-block"><div class="m-name">Monterey Jack Burger</div><div class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</div></div>
-          <div class="m-block"><div class="m-name">Mushroom &amp; Swiss Burger</div><div class="m-desc">Swiss, mushrooms &amp; mayo</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">American Burger</span><span class="m-price">10.99</span></div><div class="m-desc">Two beef patties, kielbasa sausage, pepper jack &amp; BBQ sauce</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Patty Melt</span><span class="m-price">7.49</span></div><div class="m-desc">Grilled onions &amp; Swiss on wheat bread</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Monterey Jack Chicken</span><span class="m-price">8.99</span></div><div class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Monterey Jack Burger</span><span class="m-price">7.99</span></div><div class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Mushroom &amp; Swiss Burger</span><span class="m-price">7.99</span></div><div class="m-desc">Swiss, mushrooms &amp; mayo</div></div>
         </div>
       </div>
     </div>
@@ -974,13 +976,13 @@
         <div class="m-cat m-wide">
           <div class="m-cat-head">Catfish Dinners &middot; Russ Specialty</div>
           <div class="m-cat-note">Served with fries, brown beans, coleslaw &amp; jalape&ntilde;o hushpuppies</div>
-          <div class="m-row"><span class="m-name">4 Pc. Catfish</span></div>
-          <div class="m-row"><span class="m-name">6 Pc. Catfish</span></div>
-          <div class="m-row"><span class="m-name">Catfish (4) &amp; Shrimp (6)</span></div>
-          <div class="m-row"><span class="m-name">Fish &amp; Boneless Chicken Combo</span></div>
-          <div class="m-row"><span class="m-name">Blackened Catfish Dinner</span></div>
-          <div class="m-block"><div class="m-name">Fried Shrimp Dinner</div><div class="m-desc">6 pieces of fried shrimp</div></div>
-          <div class="m-block"><div class="m-name">Family Catch</div><div class="m-desc">Serves 4&ndash;6 &middot; 1 lb catfish, pint mashed potatoes &amp; gravy or family fries, quart brown beans, quart coleslaw, dozen hushpuppies</div></div>
+          <div class="m-row"><span class="m-name">4 Pc. Catfish</span><span class="m-price">12.99</span></div>
+          <div class="m-row"><span class="m-name">6 Pc. Catfish</span><span class="m-price">14.99</span></div>
+          <div class="m-row"><span class="m-name">Catfish (4) &amp; Shrimp (6)</span><span class="m-price">17.99</span></div>
+          <div class="m-row"><span class="m-name">Fish &amp; Boneless Chicken Combo</span><span class="m-price">12.99</span></div>
+          <div class="m-row"><span class="m-name">Blackened Catfish Dinner</span><span class="m-price">12.99</span></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Fried Shrimp Dinner</span><span class="m-price">12.99</span></div><div class="m-desc">6 pieces of fried shrimp</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Family Catch</span><span class="m-price">44.99</span></div><div class="m-desc">Serves 4&ndash;6 &middot; 1 lb catfish, pint mashed potatoes &amp; gravy or family fries, quart brown beans, quart coleslaw, dozen hushpuppies</div></div>
         </div>
       </div>
     </div>
@@ -990,23 +992,23 @@
         <div class="m-cat">
           <div class="m-cat-head">Chicken Dinners</div>
           <div class="m-cat-note">Choice of two sides and a roll or cornbread</div>
-          <div class="m-block"><div class="m-name">2 Pc. Chicken</div><div class="m-desc">Breast &amp; leg</div></div>
-          <div class="m-block"><div class="m-name">3 Pc. Chicken</div><div class="m-desc">Breast, leg &amp; thigh</div></div>
-          <div class="m-row"><span class="m-name">4 Wing Dinner</span></div>
-          <div class="m-block"><div class="m-name">Boneless Chicken</div><div class="m-desc">Grilled or crispy &middot; Add gravy</div></div>
-          <div class="m-block"><div class="m-name">Boneless Family Dinner</div><div class="m-desc">Serves 4&ndash;6 &middot; 12 strips, mashed potatoes &amp; gravy or family fries, coleslaw, brown beans, 4 rolls</div></div>
-          <div class="m-block"><div class="m-name">8 Pc. Chicken Pack</div><div class="m-desc">Serves 4&ndash;6 &middot; 8 bone-in pieces, mashed potatoes &amp; gravy or family fries, brown beans, coleslaw, 4 rolls</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">2 Pc. Chicken</span><span class="m-price">10.49</span></div><div class="m-desc">Breast &amp; leg</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">3 Pc. Chicken</span><span class="m-price">11.49</span></div><div class="m-desc">Breast, leg &amp; thigh</div></div>
+          <div class="m-row"><span class="m-name">4 Wing Dinner</span><span class="m-price">10.49</span></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Boneless Chicken</span><span class="m-price">11.49</span></div><div class="m-desc">Grilled or crispy &middot; Add gravy +.99</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Boneless Family Dinner</span><span class="m-price">32.99</span></div><div class="m-desc">Serves 4&ndash;6 &middot; 12 strips, mashed potatoes &amp; gravy or family fries, coleslaw, brown beans, 4 rolls</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">8 Pc. Chicken Pack</span><span class="m-price">32.99</span></div><div class="m-desc">Serves 4&ndash;6 &middot; 8 bone-in pieces, mashed potatoes &amp; gravy or family fries, brown beans, coleslaw, 4 rolls</div></div>
         </div>
         <div class="m-cat">
           <div class="m-cat-head">Family Favorites</div>
           <div class="m-cat-note">Choice of two sides and a roll or cornbread</div>
-          <div class="m-row"><span class="m-name">Chicken Fried Steak Dinner</span></div>
-          <div class="m-block"><div class="m-name">Hamburger Steak</div><div class="m-desc">Grilled onions &amp; brown gravy &middot; Add mushrooms</div></div>
-          <div class="m-block"><div class="m-name">Pork Chop Dinner</div><div class="m-desc">Grilled or fried</div></div>
-          <div class="m-block"><div class="m-name">BBQ Chicken Dinner</div><div class="m-desc">Grilled breast, monterey jack, BBQ sauce, jalape&ntilde;os, onion rings</div></div>
-          <div class="m-block"><div class="m-name">Open Face Sandwich</div><div class="m-desc">Beef patty &amp; fries on bun smothered in brown gravy</div></div>
+          <div class="m-row"><span class="m-name">Chicken Fried Steak Dinner</span><span class="m-price">10.99</span></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Hamburger Steak</span><span class="m-price">10.99</span></div><div class="m-desc">Grilled onions &amp; brown gravy &middot; Add mushrooms +.99</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Pork Chop Dinner</span><span class="m-price">11.99</span></div><div class="m-desc">Grilled or fried</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">BBQ Chicken Dinner</span><span class="m-price">10.99</span></div><div class="m-desc">Grilled breast, monterey jack, BBQ sauce, jalape&ntilde;os, onion rings</div></div>
+          <div class="m-block"><div class="m-name-row"><span class="m-name">Open Face Sandwich</span><span class="m-price">10.99</span></div><div class="m-desc">Beef patty &amp; fries on bun smothered in brown gravy</div></div>
           <div class="m-cat-head" style="margin-top:1.75rem;">Senior Menu</div>
-          <div class="m-cat-note">Age 60+ &middot; One side and a drink</div>
+          <div class="m-cat-note">Age 60+ &middot; One side and a drink &middot; 8.99</div>
           <div class="m-row"><span class="m-name">3 Piece Fish</span></div>
           <div class="m-row"><span class="m-name">3 Piece Boneless Chicken</span></div>
           <div class="m-block"><div class="m-name">1 Pork Chop</div><div class="m-desc">Grilled or fried</div></div>
@@ -1018,7 +1020,7 @@
       <div class="menu-cols">
         <div class="m-cat">
           <div class="m-cat-head">Sides</div>
-          <div class="m-cat-note">Add to any entr&eacute;e</div>
+          <div class="m-cat-note">Add to any entr&eacute;e &middot; 3.49</div>
           <div class="m-row"><span class="m-name">Tater Tots</span></div>
           <div class="m-row"><span class="m-name">Coleslaw</span></div>
           <div class="m-row"><span class="m-name">French Fries</span></div>
@@ -1032,29 +1034,29 @@
           <div class="m-row"><span class="m-name">Jalape&ntilde;o Hushpuppies</span></div>
           <div class="m-row"><span class="m-name">Veggie of the Day</span></div>
           <div class="m-row"><span class="m-name">Baked Potato</span></div>
-          <div class="m-row"><span class="m-name">Loaded Baked Potato</span></div>
+          <div class="m-row"><span class="m-name">Loaded Baked Potato</span><span class="m-price">+2.49</span></div>
         </div>
         <div>
           <div class="m-cat">
             <div class="m-cat-head">&Agrave; La Carte</div>
-            <div class="m-row"><span class="m-name">Fish (1)</span></div>
-            <div class="m-row"><span class="m-name">Boneless Strip (1)</span></div>
-            <div class="m-row"><span class="m-name">Shrimp (1)</span></div>
-            <div class="m-row"><span class="m-name">Beef Patty (1)</span></div>
-            <div class="m-row"><span class="m-name">Baked Potato</span></div>
-            <div class="m-row"><span class="m-name">Onions</span></div>
-            <div class="m-row"><span class="m-name">Side of Gravy</span></div>
-            <div class="m-row"><span class="m-name">Ranch (8 oz.)</span></div>
+            <div class="m-row"><span class="m-name">Fish (1)</span><span class="m-price">2.49</span></div>
+            <div class="m-row"><span class="m-name">Boneless Strip (1)</span><span class="m-price">2.49</span></div>
+            <div class="m-row"><span class="m-name">Shrimp (1)</span><span class="m-price">2.49</span></div>
+            <div class="m-row"><span class="m-name">Beef Patty (1)</span><span class="m-price">2.49</span></div>
+            <div class="m-row"><span class="m-name">Baked Potato</span><span class="m-price">4.99</span></div>
+            <div class="m-row"><span class="m-name">Onions</span><span class="m-price">.99</span></div>
+            <div class="m-row"><span class="m-name">Side of Gravy</span><span class="m-price">1.49</span></div>
+            <div class="m-row"><span class="m-name">Ranch (8 oz.)</span><span class="m-price">1.99</span></div>
           </div>
           <div class="m-cat" style="margin-top:1.75rem;">
             <div class="m-cat-head">Desserts &amp; Drinks</div>
-            <div class="m-row"><span class="m-name">Chocolate Meringue</span></div>
-            <div class="m-block"><div class="m-name">Cobbler</div><div class="m-desc">Add ice cream</div></div>
-            <div class="m-row"><span class="m-name">Coconut Cr&egrave;me Pie</span></div>
-            <div class="m-row"><span class="m-name">Ice Cream</span></div>
-            <div class="m-block"><div class="m-name">Tea</div><div class="m-desc">16 oz. / 32 oz.</div></div>
-            <div class="m-block"><div class="m-name">Soda</div><div class="m-desc">16 oz. / 32 oz.</div></div>
-            <div class="m-row"><span class="m-name">Coffee</span></div>
+            <div class="m-row"><span class="m-name">Chocolate Meringue</span><span class="m-price">4.99</span></div>
+            <div class="m-block"><div class="m-name-row"><span class="m-name">Cobbler</span><span class="m-price">4.99</span></div><div class="m-desc">Add ice cream +1.49</div></div>
+            <div class="m-row"><span class="m-name">Coconut Cr&egrave;me Pie</span><span class="m-price">4.99</span></div>
+            <div class="m-row"><span class="m-name">Ice Cream</span><span class="m-price">1.49</span></div>
+            <div class="m-block"><div class="m-name-row"><span class="m-name">Tea</span><span class="m-price">2.89 / 3.29</span></div><div class="m-desc">16 oz. / 32 oz.</div></div>
+            <div class="m-block"><div class="m-name-row"><span class="m-name">Soda</span><span class="m-price">2.89 / 3.29</span></div><div class="m-desc">16 oz. / 32 oz.</div></div>
+            <div class="m-row"><span class="m-name">Coffee</span><span class="m-price">2.29</span></div>
           </div>
         </div>
       </div>
