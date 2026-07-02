@@ -73,6 +73,7 @@
       --ember-deep:  #5C0F10;
       --parchment:   #FDF9D8;
       --linen:       #F1E2C4;
+      --linen-deep:  #E2D8C2;
       --ink:         #120D0A;
       --amber:       #E0A526;
       /* Darkened from the logo's literal #57B2AE — that value reads
@@ -81,6 +82,7 @@
          and 3:1 for UI indicators. This shade keeps the same hue at
          5.1:1. */
       --teal:        #357371;
+      --teal-deep:   #2A5C5A;
       --ash:         #6E5D4C;
       --rule:        rgba(18, 13, 10, 0.1);
       --section:     clamp(5rem, 10vw, 8rem);
@@ -416,7 +418,7 @@
       transition: color 0.2s;
       letter-spacing: -0.01em;
     }
-    .ess-phone:hover { color: #2A5C5A; }
+    .ess-phone:hover { color: var(--teal-deep); }
     .ess-note { font-size: 0.85rem; color: var(--ash); line-height: 1.7; }
 
 
@@ -639,7 +641,7 @@
       position: relative;
       transition: background 0.2s, border-color 0.2s;
     }
-    .review-card:hover { background: #E2D8C2; border-color: rgba(24,18,14,0.22); }
+    .review-card:hover { background: var(--linen-deep); border-color: rgba(24,18,14,0.22); }
     /* Small opening quote mark — enough to signal "this is a quote"
        without the oversized background glyph competing for attention. */
     .review-card::before {
