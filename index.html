@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#8C1415">
+  <meta name="theme-color" content="#841617">
   <title>Russ Restaurant – Wagoner, OK</title>
   <meta name="description" content="Informal, family-run comfort-food spot in Wagoner, Oklahoma. Famous for hand breaded catfish, fried chicken, and chicken-fried steaks. Call ahead orders accepted.">
   <link rel="canonical" href="https://russ.restaurant/">
@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="Images/Hero.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Anton&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Luckiest+Guy&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,31 +64,31 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      /* "The Marquee" palette — hotter/more saturated than the prior
-         printed-broadsheet tones. Warm reds + gold trigger an appetite
-         response more reliably than muted brick/ochre. */
-      --ember:       #B0241F;
-      --ember-deep:  #7C1714;
-      --parchment:   #FBF4E6;
+      /* Palette sampled directly from the painted sign (Russ.Sign.png) —
+         not an invented brand palette. Crimson #841617, cream #FDF9D8,
+         and teal #57B2AE are the exact fills used on the logo itself,
+         so the site and the sign read as the same object. */
+      --ember:       #841617;
+      --ember-deep:  #5C0F10;
+      --parchment:   #FDF9D8;
       --linen:       #F1E2C4;
-      --ink:         #1C1410;
+      --ink:         #120D0A;
       --amber:       #E0A526;
-      --teal:        #4FA69B;
+      --teal:        #57B2AE;
       --ash:         #6E5D4C;
-      --rule:        rgba(24, 18, 14, 0.09);
+      --rule:        rgba(18, 13, 10, 0.1);
       --section:     clamp(5rem, 10vw, 8rem);
       --wide:        1080px;
       --gutter:      clamp(1.5rem, 5vw, 3rem);
-      /* Display voice — bold condensed uppercase, evokes hand-painted
-         roadside signage. Used only for major headings; body/quote
-         copy stays in Lora/Inter so the page doesn't shout everywhere. */
-      --display:     'Anton', Georgia, sans-serif;
+      /* Display voice — the same chunky, hand-painted cartoon-sign
+         letterform as "Restaurant" on the logo, not a refined display
+         face. Body/quote copy stays in Lora/Inter so the page doesn't
+         shout everywhere. */
+      --display:     'Luckiest Guy', 'Anton', Georgia, sans-serif;
       --cta-bar-h:   64px;
-      /* One radius scale, used everywhere — cards and buttons share
-         --radius, tags/pills/tabs share --radius-pill. A site with
-         three different corner values in three different components
-         reads as assembled, not designed. */
-      --radius:      6px;
+      /* Rounder than a typical "clean" site — the logo's lettering and
+         mascot are all soft, bubbly shapes, no sharp corners anywhere. */
+      --radius:      12px;
       --radius-pill: 999px;
     }
 
@@ -241,7 +241,7 @@
       letter-spacing: 0.16em; text-transform: uppercase;
       color: rgba(246,241,229,0.85);
       background: rgba(246,241,229,0.08);
-      border: 1px solid rgba(246,241,229,0.18);
+      border: 2px solid rgba(246,241,229,0.22);
       border-radius: var(--radius-pill);
       padding: 0.4rem 0.9rem 0.4rem 0.7rem;
       margin-bottom: 1.75rem;
@@ -268,7 +268,7 @@
       padding: 1.85rem 2rem;
       text-align: center;
       background: rgba(246,241,229,0.05);
-      border: 1px solid rgba(246,241,229,0.12);
+      border: 2px solid rgba(246,241,229,0.18);
       border-radius: var(--radius);
     }
     .featured-review blockquote { margin: 0; }
@@ -323,7 +323,8 @@
       text-transform: uppercase;
       font-size: clamp(2.1rem, 4.4vw, 3rem);
       font-weight: 400;
-      color: var(--ink);
+      color: var(--ember);
+      text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
       line-height: 1;
       letter-spacing: 0.01em;
       margin-bottom: 3rem;
@@ -407,6 +408,7 @@
       text-transform: uppercase;
       font-size: clamp(2.4rem, 5vw, 3.75rem);
       font-weight: 400; color: var(--parchment);
+      text-shadow: 0.045em 0.045em 0 var(--ink);
       line-height: 0.98; letter-spacing: 0.01em;
     }
     .spec-heading em { font-style: normal; color: var(--amber); }
@@ -428,14 +430,13 @@
       text-align: center;
       background: var(--ember);
     }
-    /* Large numeral — the visual anchor of each card. Anton instead of
-       an italic serif keeps it in the same display voice as every
-       heading on the page, rather than introducing a fourth typeface
-       just for three roman numerals. */
+    /* Large numeral — the visual anchor of each card, same display
+       voice and sign-shadow treatment as every heading on the page. */
     .spec-num {
       font-family: var(--display);
       font-size: 3.25rem;
       font-weight: 400; color: var(--amber);
+      text-shadow: 0.04em 0.04em 0 var(--ink);
       line-height: 1; display: block;
       margin-bottom: 1.25rem;
     }
@@ -467,7 +468,8 @@
       font-family: var(--display);
       text-transform: uppercase;
       font-size: clamp(2.1rem, 4.4vw, 3rem);
-      font-weight: 400; color: var(--ink);
+      font-weight: 400; color: var(--ember);
+      text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
       line-height: 1; letter-spacing: 0.01em;
       margin-bottom: 0.5rem;
     }
@@ -482,7 +484,7 @@
       margin-bottom: 2.75rem;
     }
     .menu-tabs button {
-      background: transparent; border: 1px solid var(--rule);
+      background: transparent; border: 2px solid var(--rule);
       border-radius: var(--radius-pill);
       padding: 0.55rem 1.1rem; min-height: 44px;
       font-family: inherit; font-size: 0.8rem;
@@ -539,6 +541,10 @@
       text-transform: uppercase;
       font-size: clamp(2.4rem, 5vw, 3.5rem);
       font-weight: 400; color: var(--parchment);
+      /* Ember shadow instead of black — a black shadow would vanish
+         against this section's near-black background. Red-behind-cream
+         is also exactly the layering the sign itself uses. */
+      text-shadow: 0.045em 0.045em 0 var(--ember-deep);
       line-height: 0.98; letter-spacing: 0.01em; margin-bottom: 2.75rem;
     }
     .story-heading em { font-style: normal; color: var(--amber); }
@@ -568,7 +574,8 @@
       font-family: var(--display);
       text-transform: uppercase;
       font-size: clamp(2.1rem, 4.4vw, 3rem);
-      font-weight: 400; color: var(--ink);
+      font-weight: 400; color: var(--ember);
+      text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
       line-height: 1; letter-spacing: 0.01em;
       margin-bottom: 0.5rem;
     }
@@ -591,14 +598,14 @@
     }
     .review-card {
       background: var(--linen);
-      border: 1px solid rgba(24,18,14,0.1);
+      border: 2px solid rgba(24,18,14,0.12);
       border-radius: var(--radius);
       padding: 1.85rem 1.75rem;
       text-decoration: none; display: block;
       position: relative;
       transition: background 0.2s, border-color 0.2s;
     }
-    .review-card:hover { background: #E2D8C2; border-color: rgba(24,18,14,0.18); }
+    .review-card:hover { background: #E2D8C2; border-color: rgba(24,18,14,0.22); }
     /* Small opening quote mark — enough to signal "this is a quote"
        without the oversized background glyph competing for attention. */
     .review-card::before {
@@ -648,7 +655,8 @@
       text-transform: uppercase;
       font-size: 1.6rem; font-weight: 400;
       letter-spacing: 0.01em;
-      color: rgba(246,241,229,0.92);
+      color: var(--parchment);
+      text-shadow: 0.04em 0.04em 0 var(--ink);
       margin-bottom: 0.65rem; display: block;
     }
     .foot-blurb {
