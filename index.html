@@ -656,7 +656,9 @@
       margin-bottom: 1rem;
     }
     .foot-head svg { width: 12px; height: 12px; fill: var(--ember); flex-shrink: 0; }
-    .foot-logo { height: 64px; width: auto; margin-bottom: 0.85rem; display: block; }
+    /* Half the hero-sign's max-width (min(500px,78vw)) — same mark,
+       smaller scale, closing the page with the exact sign it opened with. */
+    .foot-logo { max-width: min(250px, 39vw); height: auto; margin-bottom: 0.85rem; display: block; }
     .foot-blurb {
       font-family: 'Inter', sans-serif;
       font-size: 0.88rem; font-style: italic;
@@ -1131,8 +1133,8 @@
   <div class="foot-top">
     <div>
       <picture>
-        <source srcset="Images/Russ.Icon.webp" type="image/webp">
-        <img src="Images/Russ.Icon.png" alt="Russ Restaurant" class="foot-logo" width="180" height="180">
+        <source srcset="Images/Russ.Sign.webp" type="image/webp">
+        <img src="Images/Russ.Sign.png" alt="Russ Restaurant — Good Home Cooking" class="foot-logo" width="1484" height="582">
       </picture>
       <p class="foot-blurb">Comfort food on Cherokee Street. Hand-breaded, fried to order, served with sides made from scratch.</p>
     </div>
