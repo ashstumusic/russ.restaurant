@@ -597,6 +597,13 @@
     }
     .review-byline { font-size: var(--fs-xs); font-weight: 700; color: var(--ember); }
     .review-date { color: var(--ash); font-weight: 400; margin-left: 0.25rem; }
+    /* --ash on the default --linen card background is 4.93:1 (WCAG
+       AA passes), but on the darker --linen-deep hover background it
+       drops to 4.45:1 - just under the 4.5:1 AA minimum for normal-
+       size text. Darkened specifically for the hover state rather
+       than changing --ash globally, since --ash passes everywhere
+       else it's used. */
+    .review-card:hover .review-date { color: #5D4F40; }
 
 
     /* ── FOOTER ──
@@ -702,6 +709,30 @@
       .ess-grid { grid-template-columns: 1fr 1fr; }
       .menu-cols { grid-template-columns: 1fr; }
       .m-wide { grid-column: auto; }
+    }
+
+    /* Short-viewport hero compaction, independent of width. The
+       max-width:640px block below handles narrow phones, but a
+       landscape phone (e.g. 844x390) or an old 4:3 monitor
+       (1024x768) is wider than 640px yet still far shorter than the
+       desktop spacing assumes - verified this pushed the hero to
+       ~720px tall in a 390px-tall viewport, with the sticky CTA bar
+       overlapping the tagline and the review card requiring a full
+       scroll to reach with no visual cue. Keyed on height only so it
+       doesn't affect the width-based mobile nav/tagline rules. */
+    @media (max-height: 920px) {
+      .hero-content { padding-top: 2rem; padding-bottom: 0.75rem; }
+      .hero-sign { margin-bottom: 0.5rem; max-width: min(380px, 60vw); }
+      .hero-badge { margin-bottom: 0.5rem; }
+      .featured-review { margin-top: 0.75rem; margin-bottom: 0.75rem; padding: 1rem 1.5rem; }
+    }
+    @media (max-height: 500px) {
+      .hero-content { padding-top: 1.25rem; padding-bottom: 0.5rem; }
+      .hero-sign { margin-bottom: 0.35rem; max-width: min(220px, 42vw); }
+      .hero-badge { margin-bottom: 0.35rem; }
+      .hero-sub { display: none; }
+      .featured-review { margin-top: 0.5rem; margin-bottom: 0.5rem; padding: 0.75rem 1.25rem; }
+      .fr-text { font-size: 0.85rem; line-height: 1.4; }
     }
 
     /* Single mobile breakpoint — this used to be two separate
@@ -1183,27 +1214,27 @@ window.addEventListener('scroll', () => {
 
 const tog = document.querySelector('.nav-toggle');
 const menu = document.getElementById('nav-menu');
-tog.addEventListener('click', () => {
-  const open = menu.classList.toggle('open');
+/* Single source of truth for open/close state - three separate
+   close paths (nav-link click, Escape, outside click) previously
+   each set aria-expanded by hand, and two of them forgot to also
+   reset aria-label back to "Open menu", leaving screen readers
+   announcing "Close menu" on an already-closed button. */
+function setMenuOpen(open) {
+  menu.classList.toggle('open', open);
   tog.setAttribute('aria-expanded', String(open));
   tog.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-});
-document.querySelectorAll('#nav-menu a').forEach(a => a.addEventListener('click', () => {
-  menu.classList.remove('open');
-  tog.setAttribute('aria-expanded', 'false');
-  tog.setAttribute('aria-label', 'Open menu');
-}));
+}
+tog.addEventListener('click', () => setMenuOpen(!menu.classList.contains('open')));
+document.querySelectorAll('#nav-menu a').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && menu.classList.contains('open')) {
-    menu.classList.remove('open');
-    tog.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
     tog.focus();
   }
 });
 document.addEventListener('click', e => {
   if (menu.classList.contains('open') && !nav.contains(e.target)) {
-    menu.classList.remove('open');
-    tog.setAttribute('aria-expanded', 'false');
+    setMenuOpen(false);
   }
 });
 
