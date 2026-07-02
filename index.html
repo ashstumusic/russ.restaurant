@@ -17,7 +17,7 @@
   <link rel="preload" as="image" href="Images/Hero.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Anton&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Anton&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -82,7 +82,7 @@
       /* Display voice — bold condensed uppercase, evokes hand-painted
          roadside signage. Used only for major headings; body/quote
          copy stays in Lora/Inter so the page doesn't shout everywhere. */
-      --display:     'Anton', 'Playfair Display', Georgia, sans-serif;
+      --display:     'Anton', Georgia, sans-serif;
       --cta-bar-h:   64px;
       /* One radius scale, used everywhere — cards and buttons share
          --radius, tags/pills/tabs share --radius-pill. A site with
@@ -224,17 +224,6 @@
       background: linear-gradient(180deg, rgba(176,36,31,0.35) 0%, rgba(28,20,16,0.15) 45%, rgba(28,20,16,0.75) 100%);
       mix-blend-mode: multiply;
     }
-    /* Fine film-grain overlay across the whole hero — the one texture
-       cue that separates "photo with a filter" from "printed material."
-       Cheap (inline SVG turbulence, no asset request) and low-opacity
-       enough to read as paper tooth, not noise. */
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0; z-index: 4;
-      pointer-events: none;
-      opacity: 0.05; mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
     .hero-content {
       position: relative; z-index: 2;
       display: flex; flex-direction: column; align-items: center;
@@ -242,22 +231,17 @@
       padding: 7rem var(--gutter) 3rem;
       max-width: 680px;
     }
-    /* Entrance beat — sign resolves first (it's the brand), everything
-       else follows a beat later. A static page that arrives all at once
-       reads as a template; a half-second staggered reveal reads as
-       considered. Killed entirely under prefers-reduced-motion (global
-       rule at the top of the sheet already zeroes animation-duration). */
+    /* One simple entrance fade for the whole hero, not four staggered
+       ones — the content arrives as a single considered unit instead
+       of a sequence of timed events. Killed entirely under
+       prefers-reduced-motion (global rule at the top of the sheet). */
     @keyframes heroRise {
-      from { opacity: 0; transform: translateY(14px); }
+      from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    .hero-sign, .hero-badge, .hero-sub, .featured-review {
-      animation: heroRise 0.7s cubic-bezier(.2,.7,.3,1) both;
+    .hero-content, .featured-review {
+      animation: heroRise 0.5s ease both;
     }
-    .hero-badge { animation-delay: 0.12s; }
-    .hero-sign { animation-delay: 0s; }
-    .hero-sub { animation-delay: 0.22s; }
-    .featured-review { animation-delay: 0.34s; }
 
     .hero-sign {
       max-width: min(500px, 78vw); height: auto;
@@ -312,7 +296,7 @@
     .fr-stars { display: flex; gap: 3px; }
     .fr-stars svg { width: 12px; height: 12px; fill: var(--amber); }
     .fr-text {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: 'Lora', Georgia, serif;
       font-size: clamp(1rem, 2.2vw, 1.22rem);
       font-style: italic;
       color: rgba(246,241,229,0.82);
@@ -410,12 +394,12 @@
        not a piece of metadata */
     .ess-phone {
       display: block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 2rem; font-weight: 900;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.9rem; font-weight: 800;
       color: var(--ember); text-decoration: none;
       margin-bottom: 0.4rem;
       transition: color 0.2s;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
     }
     .ess-phone:hover { color: var(--ember-deep); }
     .ess-note { font-size: 0.85rem; color: var(--ash); line-height: 1.7; }
@@ -460,12 +444,14 @@
       text-align: center;
       background: var(--ember);
     }
-    /* Large italic numeral — the visual anchor of each card.
-       It signals craft and sequence without explanation. */
+    /* Large numeral — the visual anchor of each card. Anton instead of
+       an italic serif keeps it in the same display voice as every
+       heading on the page, rather than introducing a fourth typeface
+       just for three roman numerals. */
     .spec-num {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3.75rem; font-style: italic;
-      font-weight: 900; color: var(--amber);
+      font-family: var(--display);
+      font-size: 3.25rem;
+      font-weight: 400; color: var(--amber);
       line-height: 1; display: block;
       margin-bottom: 1.25rem;
     }
@@ -475,8 +461,8 @@
       margin: 0 auto 1.25rem;
     }
     .spec-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.2rem; font-weight: 800;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.1rem; font-weight: 800;
       color: var(--parchment); margin-bottom: 0.8rem;
     }
     .spec-desc {
@@ -569,24 +555,9 @@
       text-transform: uppercase;
       font-size: clamp(2.4rem, 5vw, 3.5rem);
       font-weight: 400; color: var(--parchment);
-      line-height: 0.98; letter-spacing: 0.01em; margin-bottom: 2.25rem;
+      line-height: 0.98; letter-spacing: 0.01em; margin-bottom: 2.75rem;
     }
     .story-heading em { font-style: normal; color: var(--amber); }
-    /* Decorative divider — a small typographic ornament that provides
-       visual punctuation between the heading and body copy */
-    .story-ornament {
-      display: flex; align-items: center; justify-content: center;
-      gap: 0.75rem; margin-bottom: 2.25rem;
-    }
-    .story-ornament::before,
-    .story-ornament::after {
-      content: ''; flex: 1; max-width: 48px;
-      height: 1px; background: rgba(246,241,229,0.12);
-    }
-    .story-ornament span {
-      font-size: 0.55rem; color: var(--amber);
-      letter-spacing: 0.3em;
-    }
     .story-text p {
       font-family: 'Lora', Georgia, serif;
       font-size: 1rem; line-height: 1.95;
@@ -644,14 +615,14 @@
       transition: background 0.2s, border-color 0.2s;
     }
     .review-card:hover { background: #E2D8C2; border-color: rgba(24,18,14,0.18); }
-    /* Small decorative opening quote — gives each card a touch of
-       typographic weight without competing with the review text. */
+    /* Small opening quote mark — enough to signal "this is a quote"
+       without the oversized background glyph competing for attention. */
     .review-card::before {
       content: '\201C';
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 3rem; font-weight: 900;
-      color: rgba(140,20,21,0.12);
-      position: absolute; top: 0.65rem; left: 1.1rem;
+      font-family: Georgia, serif;
+      font-size: 1.5rem; font-weight: 700;
+      color: rgba(140,20,21,0.3);
+      position: absolute; top: 1.1rem; right: 1.1rem;
       line-height: 1;
       pointer-events: none;
     }
@@ -719,10 +690,10 @@
     }
     .foot-phone {
       display: block;
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.5rem; font-weight: 900;
+      font-family: 'Inter', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
       color: var(--parchment); text-decoration: none;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.01em;
       transition: color 0.2s;
     }
     .foot-phone:hover { color: rgba(246,241,229,0.75); }
@@ -1168,7 +1139,6 @@
       <span class="label label--light">Our Story</span>
       Real food,<br>cooked <em>right.</em>
     </h2>
-    <div class="story-ornament"><span>&#10022; &#10022; &#10022;</span></div>
     <div class="story-text">
       <p>We bread our fish and chicken by hand every single day, fry it up in seasoned cast iron, and put it on your plate with sides made from scratch.</p>
       <p>No fancy plating. No online reservations. Just a family-run kitchen on Cherokee Street that's been feeding folks who know the difference between good food and everything else.</p>
