@@ -374,7 +374,6 @@
       transition: border-color 0.2s;
     }
     .map-link:hover { border-color: var(--teal); }
-    .map-sep { color: var(--ash); }
 
     /* Phone number is a conversion point — make it feel like a dial,
        not a piece of metadata */
@@ -874,9 +873,7 @@
         </div>
         <p class="ess-address">609 E. Cherokee St<br>Wagoner, OK 74467</p>
         <div class="map-links">
-          <a href="https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving" target="_blank" rel="noopener" class="map-link">Apple Maps</a>
-          <span class="map-sep">&middot;</span>
-          <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467/@35.9597679,-95.3724549,17z/data=!4m17!1m7!3m6!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2sRuss+Restaurant!8m2!3d35.9597679!4d-95.36988!16s%2Fg%2F11c0pxb58g!4m8!1m0!1m5!1m1!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2m2!1d-95.3698783!2d35.9597059!3e0?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="map-link">Google Maps</a>
+          <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467/@35.9597679,-95.3724549,17z/data=!4m17!1m7!3m6!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2sRuss+Restaurant!8m2!3d35.9597679!4d-95.36988!16s%2Fg%2F11c0pxb58g!4m8!1m0!1m5!1m1!1s0x87b60d6637044a99:0x70c5ca27025ec6c7!2m2!1d-95.3698783!2d35.9597059!3e0?entry=ttu&g_ep=EgoyMDI2MDYxNi4wIKXMDSoASAFQAw%3D%3D" data-apple-href="https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving" target="_blank" rel="noopener" class="map-link auto-directions">Get Directions</a>
         </div>
       </div>
       <div class="ess-block">
@@ -1159,7 +1156,7 @@
     </div>
   </div>
   <div class="foot-bottom">
-    <p class="foot-copy">&copy; Russ Restaurant <span id="yr">2026</span> &middot; <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467" target="_blank" rel="noopener" id="foot-directions">Get Directions</a></p>
+    <p class="foot-copy">&copy; Russ Restaurant <span id="yr">2026</span> &middot; <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467" data-apple-href="https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving" target="_blank" rel="noopener" class="auto-directions">Get Directions</a></p>
   </div>
 </footer>
 
@@ -1242,20 +1239,19 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   document.getElementById('fr-byline').textContent = r.by + ' — Google Review';
 })();
 
-/* Footer "Get Directions" defaults to Google Maps (works everywhere,
-   including with JS disabled) and only swaps to Apple Maps when the
-   device is actually an Apple one — real iPhone/iPad/Mac users get
-   their native app instead of a foreign map they'd have to leave. */
+/* Every "Get Directions" link (footer + hours/location) defaults to
+   Google Maps — works everywhere, including with JS disabled — and
+   swaps to each link's own Apple Maps URL when the device is
+   actually an Apple one. One shared check instead of one per link. */
 (function(){
   const ua = navigator.userAgent || '';
   const isApplePlatform =
     /iPhone|iPad|iPod|Macintosh/.test(ua) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS reporting as desktop Safari
   if (isApplePlatform) {
-    const link = document.getElementById('foot-directions');
-    if (link) {
-      link.href = 'https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving';
-    }
+    document.querySelectorAll('.auto-directions').forEach(link => {
+      link.href = link.dataset.appleHref;
+    });
   }
 })();
 </script>
