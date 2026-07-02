@@ -98,6 +98,27 @@
          mascot are all soft, bubbly shapes, no sharp corners anywhere. */
       --radius:      12px;
       --radius-pill: 999px;
+      /* Type scale — the stylesheet had accumulated 21 distinct static
+         font-size values, several of them near-duplicates that almost
+         certainly meant to be the same tier (0.85/0.88/0.9/0.92rem all
+         doing the job of "small body text"). These four tokens are
+         that consolidated vocabulary; fluid clamp() sizes on major
+         headings are left alone since those are legitimately
+         responsive, not drifted. */
+      --fs-eyebrow:  0.7rem;   /* tiny uppercase tracked labels */
+      --fs-xs:       0.8rem;   /* secondary/meta text */
+      --fs-sm:       0.9rem;   /* default small body */
+      --fs-body:     1rem;     /* comfortable reading prose */
+      /* Spacing scale — same drift problem (0.85rem/1.1rem/1.35rem/
+         1.4rem sitting next to each other with no clear reason one is
+         bigger). Applied to the clearest duplicate cluster (grid/
+         section gaps) rather than rewritten wall-to-wall — some
+         section-specific padding really is a one-off and forcing it
+         onto a scale would just be a different kind of arbitrary. */
+      --space-2: 1rem;
+      --space-3: 1.5rem;
+      --space-4: 2.5rem;
+      --space-5: 4rem;
     }
 
     html { scroll-behavior: smooth; }
@@ -157,7 +178,7 @@
       gap: 0; position: absolute; right: var(--gutter);
     }
     .nav-links a {
-      font-size: 0.82rem; font-weight: 600;
+      font-size: var(--fs-xs); font-weight: 600;
       color: rgba(246,241,229,0.8); text-decoration: none;
       padding: 0.45rem 0.85rem; border-radius: var(--radius);
       transition: color 0.2s, background 0.2s;
@@ -245,7 +266,7 @@
        any copy is read. */
     .hero-badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.68rem; font-weight: 700;
+      font-size: var(--fs-eyebrow); font-weight: 700;
       letter-spacing: 0.16em; text-transform: uppercase;
       color: rgba(246,241,229,0.85);
       background: rgba(246,241,229,0.08);
@@ -317,7 +338,7 @@
     .fr-text::before { content: '\201C'; }
     .fr-text::after  { content: '\201D'; }
     .fr-byline {
-      font-size: 0.7rem;
+      font-size: var(--fs-eyebrow);
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -349,21 +370,27 @@
       border-bottom: 1px solid var(--rule);
     }
     .ess-inner { max-width: var(--wide); margin: 0 auto; }
+    /* Calm tier: Inter Extrabold, not the display face. "Luckiest Guy"
+       is a single-occasion flourish — a hand-painted sign has exactly
+       one loud moment, not five. Reserved now for spec-heading and
+       story-heading (the two highest-impact moments); the more
+       utilitarian wayfinding headings (Hours, Menu, Reviews) get a
+       confident but quieter voice instead of repeating the loudest
+       possible font as every section's h2. */
     .ess-heading {
-      font-family: var(--display);
+      font-family: 'Inter', sans-serif;
       text-transform: uppercase;
-      font-size: clamp(2.1rem, 4.4vw, 3rem);
-      font-weight: 400;
+      font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+      font-weight: 800;
       color: var(--ember);
-      text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
-      line-height: 1;
+      line-height: 1.1;
       letter-spacing: 0.01em;
       margin-bottom: 3rem;
     }
     .ess-grid {
       display: grid;
       grid-template-columns: 1.1fr 1fr 1fr;
-      gap: 4rem;
+      gap: var(--space-5);
       align-items: start;
     }
     /* Each block head carries a small icon — the same line-icon
@@ -372,7 +399,7 @@
        of three unrelated conventions across the page. */
     .ess-block-head {
       display: flex; align-items: center; gap: 0.45rem;
-      font-size: 0.68rem; font-weight: 700;
+      font-size: var(--fs-eyebrow); font-weight: 700;
       letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--ember);
       padding-bottom: 0.6rem;
@@ -383,7 +410,7 @@
     .hours-list { list-style: none; }
     .hours-list li {
       display: flex; justify-content: space-between;
-      font-size: 0.88rem; padding: 0.38rem 0;
+      font-size: var(--fs-sm); padding: 0.38rem 0;
       border-bottom: 1px solid var(--rule);
       color: var(--ink);
     }
@@ -399,7 +426,7 @@
        needs to read primarily as an address. */
     .ess-address {
       display: inline-block;
-      font-size: 0.95rem; line-height: 1.85;
+      font-size: var(--fs-sm); line-height: 1.85;
       margin-bottom: 1rem; color: var(--ink);
       text-decoration: none;
       border-bottom: 1px dotted var(--rule);
@@ -419,7 +446,7 @@
       letter-spacing: -0.01em;
     }
     .ess-phone:hover { color: var(--teal-deep); }
-    .ess-note { font-size: 0.85rem; color: var(--ash); line-height: 1.7; }
+    .ess-note { font-size: var(--fs-sm); color: var(--ash); line-height: 1.7; }
 
 
     /* ── SPECIALTIES ──
@@ -462,8 +489,10 @@
       text-align: center;
       background: var(--ember);
     }
-    /* Large numeral — the visual anchor of each card, same display
-       voice and sign-shadow treatment as every heading on the page. */
+    /* Large numeral — the visual anchor of each card. Kept in the
+       display face since it's part of the same graphic unit as
+       spec-heading directly above; this section and story-heading are
+       the only two places "Luckiest Guy" still appears. */
     .spec-num {
       font-family: var(--display);
       font-size: 3.25rem;
@@ -484,7 +513,7 @@
     }
     .spec-desc {
       font-family: 'Inter', sans-serif;
-      font-size: 0.88rem; font-style: italic;
+      font-size: var(--fs-sm); font-style: italic;
       color: rgba(246,241,229,0.55); line-height: 1.8;
     }
 
@@ -497,12 +526,11 @@
     }
     .menu-wrap { max-width: var(--wide); margin: 0 auto; }
     .menu-heading {
-      font-family: var(--display);
+      font-family: 'Inter', sans-serif;
       text-transform: uppercase;
-      font-size: clamp(2.1rem, 4.4vw, 3rem);
-      font-weight: 400; color: var(--ember);
-      text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
-      line-height: 1; letter-spacing: 0.01em;
+      font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+      font-weight: 800; color: var(--ember);
+      line-height: 1.1; letter-spacing: 0.01em;
       margin-bottom: 0.5rem;
     }
     /* Every menu row uses a dotted leader — a convention that, everywhere
@@ -511,7 +539,7 @@
        as "didn't finish loading" rather than "call to ask." Kept small
        and muted so it doesn't reintroduce a full visual block the way
        the earlier, more prominent version did. */
-    .menu-note { font-size: 0.85rem; color: var(--ash); margin-bottom: 2.5rem; font-style: italic; }
+    .menu-note { font-size: var(--fs-sm); color: var(--ash); margin-bottom: 2.5rem; font-style: italic; }
 
     /* Pill tabs — same rounded-tag language as the hero location badge.
        A filled pill for the active category is a more immediate
@@ -525,7 +553,7 @@
       background: transparent; border: 2px solid var(--rule);
       border-radius: var(--radius-pill);
       padding: 0.55rem 1.1rem; min-height: 44px;
-      font-family: inherit; font-size: 0.8rem;
+      font-family: inherit; font-size: var(--fs-xs);
       font-weight: 700; letter-spacing: 0.04em;
       color: var(--ash); cursor: pointer;
       transition: color 0.2s, background 0.2s, border-color 0.2s;
@@ -540,17 +568,17 @@
     .panel.active { display: block; animation: fadeIn 0.18s ease both; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
 
-    .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+    .menu-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-5); }
     .m-cat { padding-bottom: 2.5rem; }
     .m-cat-head {
-      font-size: 0.68rem; font-weight: 700;
+      font-size: var(--fs-eyebrow); font-weight: 700;
       letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--ember); padding-bottom: 0.55rem;
       border-bottom: 1px solid rgba(140,20,21,0.18);
       margin-bottom: 0.1rem;
     }
     .m-cat-note {
-      font-size: 0.8rem; color: var(--ash);
+      font-size: var(--fs-xs); color: var(--ash);
       font-style: italic; padding: 0.45rem 0 0.65rem;
     }
     .m-row {
@@ -559,12 +587,12 @@
       border-bottom: 1px solid rgba(24,18,14,0.05);
     }
     .m-row:last-child { border-bottom: none; }
-    .m-name { font-size: 0.88rem; font-weight: 600; color: var(--ink); white-space: nowrap; }
+    .m-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); white-space: nowrap; }
     /* Dotted leader — the definitive marker of a physical printed menu */
     .m-dots { flex: 1; border-bottom: 1px dotted rgba(24,18,14,0.18); min-width: 12px; margin-bottom: 3px; }
     .m-block { padding: 0.42rem 0; border-bottom: 1px solid rgba(24,18,14,0.05); }
     .m-block:last-child { border-bottom: none; }
-    .m-desc { font-size: 0.8rem; color: var(--ash); margin-top: 0.1rem; line-height: 1.55; }
+    .m-desc { font-size: var(--fs-xs); color: var(--ash); margin-top: 0.1rem; line-height: 1.55; }
     .m-wide { grid-column: 1 / -1; }
 
 
@@ -588,13 +616,13 @@
     .story-heading em { font-style: normal; color: var(--amber); }
     .story-text p {
       font-family: 'Inter', sans-serif;
-      font-size: 1rem; line-height: 1.95;
+      font-size: var(--fs-body); line-height: 1.95;
       color: rgba(246,241,229,0.62);
       margin-bottom: 1.4rem;
     }
     .story-text p:last-child {
       font-family: 'Inter', sans-serif;
-      font-size: 0.9rem; font-weight: 700;
+      font-size: var(--fs-sm); font-weight: 700;
       font-style: normal;
       color: rgba(246,241,229,0.85);
       letter-spacing: 0.01em;
@@ -609,16 +637,15 @@
     }
     .reviews-inner { max-width: var(--wide); margin: 0 auto; }
     .reviews-heading {
-      font-family: var(--display);
+      font-family: 'Inter', sans-serif;
       text-transform: uppercase;
-      font-size: clamp(2.1rem, 4.4vw, 3rem);
-      font-weight: 400; color: var(--ember);
-      text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
-      line-height: 1; letter-spacing: 0.01em;
+      font-size: clamp(1.8rem, 3.6vw, 2.4rem);
+      font-weight: 800; color: var(--ember);
+      line-height: 1.1; letter-spacing: 0.01em;
       margin-bottom: 0.5rem;
     }
     .reviews-source {
-      font-size: 0.8rem; color: var(--ash);
+      font-size: var(--fs-xs); color: var(--ash);
       display: flex; align-items: center; gap: 0.4rem;
       margin-bottom: 3rem;
     }
@@ -664,11 +691,11 @@
     .review-stars svg { width: 12px; height: 12px; fill: var(--amber); }
     .review-text {
       font-family: 'Inter', sans-serif;
-      font-size: 0.9rem; font-style: italic;
+      font-size: var(--fs-sm); font-style: italic;
       color: var(--ink); line-height: 1.8;
       margin-bottom: 1rem; position: relative; z-index: 1;
     }
-    .review-byline { font-size: 0.78rem; font-weight: 700; color: var(--ember); }
+    .review-byline { font-size: var(--fs-xs); font-weight: 700; color: var(--ember); }
     .review-date { color: var(--ash); font-weight: 400; margin-left: 0.25rem; }
 
 
@@ -686,13 +713,13 @@
     .foot-top {
       max-width: var(--wide); margin: 0 auto;
       display: grid; grid-template-columns: 1.3fr 1fr 1fr;
-      gap: 4rem;
-      padding: 4rem var(--gutter) 3rem;
+      gap: var(--space-5);
+      padding: var(--space-5) var(--gutter) 3rem;
       border-bottom: 1px solid var(--rule);
     }
     .foot-head {
       display: flex; align-items: center; gap: 0.4rem;
-      font-size: 0.68rem; font-weight: 700;
+      font-size: var(--fs-eyebrow); font-weight: 700;
       letter-spacing: 0.18em; text-transform: uppercase;
       color: var(--ember);
       margin-bottom: 1rem;
@@ -703,14 +730,14 @@
     .foot-logo { max-width: min(250px, 39vw); height: auto; margin-bottom: 0.85rem; display: block; }
     .foot-blurb {
       font-family: 'Inter', sans-serif;
-      font-size: 0.88rem; font-style: italic;
+      font-size: var(--fs-sm); font-style: italic;
       color: var(--ash);
       line-height: 1.75;
     }
     .foot-hours { list-style: none; }
     .foot-hours li {
       display: flex; justify-content: space-between;
-      font-size: 0.83rem;
+      font-size: var(--fs-xs);
       color: var(--ink);
       padding: 0.3rem 0;
       border-bottom: 1px solid var(--rule);
@@ -718,7 +745,7 @@
     .foot-hours li:last-child { border-bottom: none; }
     .foot-address {
       font-style: normal;
-      font-size: 0.9rem; line-height: 1.8;
+      font-size: var(--fs-sm); line-height: 1.8;
       color: var(--ink);
       margin-bottom: 0.85rem;
     }
@@ -735,7 +762,7 @@
       text-align: center;
       padding: 1.25rem var(--gutter);
     }
-    .foot-copy { font-size: 0.78rem; color: var(--ash); }
+    .foot-copy { font-size: var(--fs-xs); color: var(--ash); }
     .foot-copy a { color: var(--ember); text-decoration: none; transition: color 0.2s; }
     .foot-copy a:hover { color: var(--ember-deep); }
 
@@ -758,7 +785,7 @@
       .cta-bar-btn {
         flex: 1;
         display: flex; align-items: center; justify-content: center; gap: 0.5rem;
-        font-family: inherit; font-size: 0.92rem; font-weight: 700;
+        font-family: inherit; font-size: var(--fs-sm); font-weight: 700;
         text-decoration: none; color: #fff;
       }
       .cta-bar-btn svg { width: 18px; height: 18px; fill: currentColor; }
@@ -775,7 +802,7 @@
       .spec-triptych { grid-template-columns: 1fr; }
       .menu-cols { grid-template-columns: 1fr; }
       .m-wide { grid-column: auto; }
-      .foot-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      .foot-top { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
       .foot-top > :first-child { grid-column: 1 / -1; }
     }
     @media (max-width: 640px) {
@@ -800,7 +827,7 @@
         justify-content: center; margin: 0.25rem 0 0;
       }
       .nav-links .nav-cta:hover { background: var(--ember-deep) !important; }
-      .ess-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .ess-grid { grid-template-columns: 1fr; gap: var(--space-4); }
       .reviews-grid { grid-template-columns: 1fr; }
       .foot-top { grid-template-columns: 1fr; gap: 2rem; }
       .foot-top > :first-child { grid-column: auto; }
