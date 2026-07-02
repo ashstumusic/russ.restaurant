@@ -189,11 +189,6 @@
     .nav-links a:hover { color: #fff; }
     .nav.scrolled .nav-links a { color: var(--ink); text-shadow: none; }
     .nav.scrolled .nav-links a:hover { color: var(--ember); }
-    .nav-links .nav-cta {
-      background: var(--ember); color: #fff !important;
-      text-shadow: none !important; margin-left: 0.5rem;
-    }
-    .nav-links .nav-cta:hover { background: var(--ember-deep) !important; }
 
     .nav-toggle {
       display: none; background: none; border: none; cursor: pointer;
@@ -713,12 +708,6 @@
         display: flex; align-items: center; justify-content: flex-start;
       }
       .nav-links a:hover { color: var(--ember) !important; background: rgba(140,20,21,0.05) !important; }
-      .nav-links li:has(.nav-cta) { border-top: none; }
-      .nav-links .nav-cta {
-        background: var(--ember) !important; color: #fff !important;
-        justify-content: center; padding: 1.15rem 1rem; margin: 0.75rem 0.5rem 0;
-      }
-      .nav-links .nav-cta:hover { background: var(--ember-deep) !important; }
 
       /* Hero — condensed spacing (desktop paddings/margins were tuned
          for a much taller viewport and pushed the review card past
@@ -788,7 +777,6 @@
       <li><a href="#essentials">Hours &amp; Location</a></li>
       <li><a href="#reviews">Reviews</a></li>
       <li><a href="#menu">Menu</a></li>
-      <li><a href="tel:9182017000" class="nav-cta" aria-label="Call ahead to order: 918-201-7000">Call Now</a></li>
     </ul>
   </div>
 </nav>
