@@ -744,7 +744,11 @@
       .cta-bar-btn--call:active { background: var(--ember-deep); }
       .cta-bar-btn--directions { background: var(--ink); }
       .cta-bar-btn--directions:active { background: #000; }
-      .cta-bar-btn--reviews { background: var(--teal); }
+      .cta-bar-btn--reviews {
+        background: var(--teal);
+        font-size: 0.78rem; gap: 0.35rem;
+        white-space: nowrap;
+      }
       .cta-bar-btn--reviews:active { background: var(--teal-deep); }
 
       /* Grids collapse to one column on mobile */
@@ -781,7 +785,7 @@
   </a>
   <a href="https://www.google.com/search?q=Russ+Restaurant+oklahoma&oq=russ+&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIGCAEQRRg7MgYIAhBFGDsyBggDEEUYOzIGCAQQRRhAMgYIBRBFGDkyDAgGECMYJxiABBiKBTIGCAcQRRhB0gEHODY0ajBqN6gCALACAA&sourceid=chrome&ie=UTF-8#lrd=0x87b60d6637044a99:0x70c5ca27025ec6c7,3,,,," target="_blank" rel="noopener" class="cta-bar-btn cta-bar-btn--reviews" aria-label="Leave a review for Russ Restaurant on Google">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-    Reviews
+    Leave a Review
   </a>
 </div>
 
@@ -798,7 +802,7 @@
     </button>
     <ul class="nav-links" id="nav-menu" role="list">
       <li><a href="#essentials">Hours &amp; Location</a></li>
-      <li><a href="https://www.google.com/search?q=Russ+Restaurant+oklahoma&oq=russ+&gs_lcrp=EgZjaHJvbWUqCAgAEEUYJxg7MggIABBFGCcYOzIGCAEQRRg7MgYIAhBFGDsyBggDEEUYOzIGCAQQRRhAMgYIBRBFGDkyDAgGECMYJxiABBiKBTIGCAcQRRhB0gEHODY0ajBqN6gCALACAA&sourceid=chrome&ie=UTF-8#lrd=0x87b60d6637044a99:0x70c5ca27025ec6c7,3,,,," target="_blank" rel="noopener">Leave a Review</a></li>
+      <li><a href="#reviews">Reviews</a></li>
       <li><a href="#menu">Menu</a></li>
       <li><a href="tel:9182017000" class="nav-cta" aria-label="Call ahead to order: 918-201-7000">Call Now</a></li>
     </ul>
@@ -880,7 +884,7 @@
   </div>
 </section>
 
-<section class="reviews" aria-label="Customer reviews">
+<section class="reviews" id="reviews" aria-label="Customer reviews">
   <div class="reviews-inner">
     <h2 class="reviews-heading">What Folks Are Saying</h2>
     <p class="reviews-source">
