@@ -1159,7 +1159,7 @@
     </div>
   </div>
   <div class="foot-bottom">
-    <p class="foot-copy">&copy; Russ Restaurant <span id="yr">2026</span> &middot; <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467" target="_blank" rel="noopener">Get Directions</a></p>
+    <p class="foot-copy">&copy; Russ Restaurant <span id="yr">2026</span> &middot; <a href="https://www.google.com/maps/dir//Russ+Restaurant,+609+E+Cherokee+St,+Wagoner,+OK+74467" target="_blank" rel="noopener" id="foot-directions">Get Directions</a></p>
   </div>
 </footer>
 
@@ -1240,6 +1240,23 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   const r = reviews[Math.floor(Math.random() * reviews.length)];
   document.getElementById('fr-text').textContent = r.text;
   document.getElementById('fr-byline').textContent = r.by + ' — Google Review';
+})();
+
+/* Footer "Get Directions" defaults to Google Maps (works everywhere,
+   including with JS disabled) and only swaps to Apple Maps when the
+   device is actually an Apple one — real iPhone/iPad/Mac users get
+   their native app instead of a foreign map they'd have to leave. */
+(function(){
+  const ua = navigator.userAgent || '';
+  const isApplePlatform =
+    /iPhone|iPad|iPod|Macintosh/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); // iPadOS reporting as desktop Safari
+  if (isApplePlatform) {
+    const link = document.getElementById('foot-directions');
+    if (link) {
+      link.href = 'https://maps.apple.com/directions?destination=Russ+Restaurant%2C+609+E+Cherokee+St%2C+Wagoner%2C+OK++74467%2C+United+States&destination-place-id=IE6C1E7A2CAC545CF&mode=driving';
+    }
+  }
 })();
 </script>
 
