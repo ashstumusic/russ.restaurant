@@ -716,15 +716,15 @@
 
       /* Hero — condensed spacing (desktop paddings/margins were tuned
          for a much taller viewport and pushed the review card past
-         the fold). justify-content: center overrides the base
-         flex-start — on a phone-height viewport content nearly fills
-         the box so this barely moves anything, but on a taller
-         mobile-width viewport (a resized desktop window, or a tall
-         phone) it was leaving all the leftover space as one dead gap
-         between the review card and the arrow instead of
-         distributing it, since flex-start pins content to the top
-         with nothing below to absorb the slack. */
-      .hero { justify-content: center; }
+         the fold). Uses the base flex-start (not center) so the
+         logo/badge/tagline stay pinned in a fixed position - only
+         the featured-review card below them grows or shrinks with
+         whichever random review loads. Centering here previously
+         made the whole group (logo included) shift up/down together
+         depending on review length, which read as the page "jumping
+         around" on reload. Any leftover space from a short review
+         now collects below the arrow instead, which is a much less
+         noticeable trade-off than the logo itself moving. */
       .hero-content { padding: 3rem var(--gutter) 0.75rem; }
       .hero-bg { transform: scale(1.15) translateX(-5%) translateY(-6%); }
       .hero-sign { margin-bottom: 0.5rem; }
