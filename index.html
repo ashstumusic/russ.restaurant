@@ -503,8 +503,15 @@
       font-weight: 400; color: var(--ember);
       text-shadow: 0.04em 0.04em 0 rgba(18,13,10,0.18);
       line-height: 1; letter-spacing: 0.01em;
-      margin-bottom: 2.5rem;
+      margin-bottom: 0.5rem;
     }
+    /* Every menu row uses a dotted leader — a convention that, everywhere
+       else it's used, ends in a price. Without this note the visitor's
+       eye follows the dots expecting one and finds nothing, which reads
+       as "didn't finish loading" rather than "call to ask." Kept small
+       and muted so it doesn't reintroduce a full visual block the way
+       the earlier, more prominent version did. */
+    .menu-note { font-size: 0.85rem; color: var(--ash); margin-bottom: 2.5rem; font-style: italic; }
 
     /* Pill tabs — same rounded-tag language as the hero location badge.
        A filled pill for the active category is a more immediate
@@ -1012,6 +1019,7 @@
 <section class="menu-section" id="menu" aria-label="Restaurant menu">
   <div class="menu-wrap">
     <h2 class="menu-heading">The Menu</h2>
+    <p class="menu-note">Prices not listed — call ahead or ask your server.</p>
 
     <div class="menu-tabs" role="tablist" aria-label="Menu categories">
       <button role="tab" aria-selected="true"  aria-controls="p-start" id="t-start" tabindex="0">Starters</button>
@@ -1185,7 +1193,7 @@
         <source srcset="Images/Russ.Sign.webp" type="image/webp">
         <img src="Images/Russ.Sign.png" alt="Russ Restaurant — Good Home Cooking" class="foot-logo" width="1484" height="582">
       </picture>
-      <p class="foot-blurb">Hand-breaded catfish, fried chicken, and chicken-fried steaks — made fresh daily, the way home cooking's supposed to taste. Call ahead and we'll have it hot when you walk in.</p>
+      <p class="foot-blurb">Hand-breaded catfish, fried chicken, and chicken-fried steaks — made fresh daily, the way home cooking's supposed to taste.</p>
     </div>
     <div>
       <span class="foot-head">
