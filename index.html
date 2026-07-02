@@ -806,6 +806,14 @@
       .reviews-grid { grid-template-columns: 1fr; }
       .foot-top { grid-template-columns: 1fr; gap: 2rem; }
       .foot-top > :first-child { grid-column: auto; }
+      /* Condense the hero on mobile — the desktop paddings/margins
+         were tuned for a much taller viewport and were pushing the
+         review card (and everything after it) well past the fold. */
+      .hero-content { padding: 5.5rem var(--gutter) 2rem; }
+      .hero-sign { margin-bottom: 1rem; }
+      .hero-badge { margin-bottom: 1.1rem; }
+      .hero-sub { margin-bottom: 0; }
+      .featured-review { margin-top: 1.5rem; padding: 1.4rem 1.5rem; }
     }
     @media (max-width: 480px) {
       .hero-sign { max-width: 88vw; }
