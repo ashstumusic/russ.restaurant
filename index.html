@@ -785,10 +785,18 @@
          for a much taller viewport and pushed the review card past
          the fold), plus a height that ends exactly where the sticky
          CTA bar begins instead of extending behind it and hiding the
-         arrow under the buttons. */
+         arrow under the buttons. justify-content: center overrides
+         the base flex-start — on a phone-height viewport content
+         nearly fills the box so this barely moves anything, but on a
+         taller mobile-width viewport (a resized desktop window, or a
+         tall phone) it was leaving all the leftover space as one
+         dead gap between the review card and the arrow instead of
+         distributing it, since flex-start pins content to the top
+         with nothing below to absorb the slack. */
       .hero {
         min-height: calc(100vh - var(--cta-bar-h));
         min-height: calc(100svh - var(--cta-bar-h));
+        justify-content: center;
       }
       .hero-content { padding: 4.5rem var(--gutter) 1.5rem; }
       .hero-sign { margin-bottom: 0.75rem; }
