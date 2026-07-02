@@ -166,6 +166,12 @@
       display: flex; align-items: center;
     }
     .nav.scrolled .nav-brand { opacity: 1; pointer-events: auto; }
+    /* picture is an inline element by default, and its baseline-
+       aligned img child adds a few px of phantom space beneath it -
+       enough to throw the logo off-center against the hamburger
+       button. display:contents drops picture out of the box model
+       entirely so the img is the direct flex item. */
+    .nav-brand picture { display: contents; }
     .nav-logo { height: 38px; width: auto; }
 
     .nav-links {
