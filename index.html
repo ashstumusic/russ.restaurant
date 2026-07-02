@@ -56,6 +56,44 @@
     "paymentAccepted": "Cash, Credit Card",
     "sameAs": [
       "https://www.google.com/maps/place/Russ+Restaurant/@35.9597679,-95.3724549,17z"
+    ],
+    "review": [
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Candi Kellar" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "What a great place to eat. Very nostalgic! But the food is the best part! Friendly service and fresh cooked food!"
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Kat Evans" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "Fried Food at it's Best. Never have had an old dirty oil taste no matter the time. I find that exceptional for a smaller place. My most loved feature is that they have Senior Specials on the Menu! Onion Rings are awesome!"
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Spike Speedwell" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "There are always customers at Russ Restaurant every time we drive through Wagoner. Now I know why. Excellent food, friendly service, cozy clean little building. Today's special was chicken fried chicken with mashed potatoes and cream gravy, and fried okra. It was excellent!"
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "J F" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "Wonderful restaurant, first visit as I was passing through town. Very friendly service and really good tea. I tried the chicken fried steak, with fried okra and a loaded baked potato. Excellent all the way around. Loved it!!"
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Scott Keele" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "We called ahead and reserved seating for over 20 people! Super accommodating, had everything ready before we arrived. The food is fresh and just what you'd expect a country diner to offer. You get a lot of food for the money, for sure."
+      },
+      {
+        "@type": "Review",
+        "author": { "@type": "Person", "name": "Mrs. LC" },
+        "reviewRating": { "@type": "Rating", "ratingValue": 5, "bestRating": 5 },
+        "reviewBody": "Yes this food tastes just as good as it looks! Everything we had was so delicious, just like home cooking. Restaurant is very clean and well decorated. Skylie was our waitress and one of the best I ever had."
+      }
     ]
   }
   </script>
@@ -385,17 +423,18 @@
       margin-bottom: 1.1rem;
     }
     .ess-block-head svg { width: 13px; height: 13px; fill: var(--ember); flex-shrink: 0; }
-    .hours-list { list-style: none; }
-    .hours-list li {
-      display: flex; justify-content: space-between;
+    .hours-list { width: 100%; border-collapse: collapse; }
+    .hours-list th, .hours-list td {
+      font-weight: 400; text-align: left;
       font-size: var(--fs-sm); padding: 0.38rem 0;
       border-bottom: 1px solid var(--rule);
       color: var(--ink);
     }
-    .hours-list li:last-child { border-bottom: none; }
-    .hours-list .closed { color: var(--ash); }
+    .hours-list td { text-align: right; }
+    .hours-list tr:last-child th, .hours-list tr:last-child td { border-bottom: none; }
+    .hours-list .closed th, .hours-list .closed td { color: var(--ash); }
     /* Friday gets teal — a meaningful visual reward for the detail-oriented user */
-    .hours-list .friday { font-weight: 700; color: var(--teal); }
+    .hours-list .friday th, .hours-list .friday td { font-weight: 700; color: var(--teal); }
 
     /* The address itself is the directions link now — no separate
        "Get Directions" line underneath. A dotted underline (rather
@@ -478,18 +517,16 @@
       font-size: var(--fs-xs); color: var(--ash);
       font-style: italic; padding: 0.45rem 0 0.65rem;
     }
-    .m-row {
-      display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem;
+    .m-table { width: 100%; border-collapse: collapse; }
+    .m-table td {
+      font-size: var(--fs-sm); color: var(--ink); font-weight: 600;
+      vertical-align: baseline;
       padding: 0.42rem 0;
       border-bottom: 1px solid rgba(24,18,14,0.05);
     }
-    .m-row:last-child { border-bottom: none; }
-    .m-name { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); }
-    .m-block { padding: 0.42rem 0; border-bottom: 1px solid rgba(24,18,14,0.05); }
-    .m-block:last-child { border-bottom: none; }
-    .m-name-row { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
-    .m-price { font-size: var(--fs-sm); font-weight: 600; color: var(--ink); white-space: nowrap; }
-    .m-desc { font-size: var(--fs-xs); color: var(--ash); margin-top: 0.1rem; line-height: 1.55; }
+    .m-table tr:last-child td { border-bottom: none; }
+    .m-table td:last-child { text-align: right; white-space: nowrap; padding-left: 0.75rem; }
+    .m-desc { display: block; font-size: var(--fs-xs); color: var(--ash); font-weight: 400; margin-top: 0.1rem; line-height: 1.55; }
     .m-wide { grid-column: 1 / -1; }
 
 
@@ -792,8 +829,8 @@
           <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
         </div>
       </div>
-      <p class="fr-text" id="fr-text"></p>
-      <cite class="fr-byline" id="fr-byline"></cite>
+      <p class="fr-text" id="fr-text">What a great place to eat. Very nostalgic! But the food is the best part! Friendly service and fresh cooked food!</p>
+      <cite class="fr-byline" id="fr-byline">Candi Kellar &middot; Google Review</cite>
     </blockquote>
   </div>
 </header>
@@ -809,15 +846,19 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.41l4.29 4.3-1.42 1.41L11 13V7h2z"/></svg>
           Hours
         </div>
-        <ul class="hours-list">
-          <li><span>Monday</span><span>11 AM – 8:30 PM</span></li>
-          <li><span>Tuesday</span><span>11 AM – 8:30 PM</span></li>
-          <li><span>Wednesday</span><span>11 AM – 8:30 PM</span></li>
-          <li><span>Thursday</span><span>11 AM – 8:30 PM</span></li>
-          <li class="friday"><span>Friday</span><span>11 AM – 9 PM</span></li>
-          <li><span>Saturday</span><span>11 AM – 8:30 PM</span></li>
-          <li class="closed"><span>Sunday</span><span>Closed</span></li>
-        </ul>
+        <table class="hours-list">
+          <caption class="vh">Russ Restaurant hours of operation by day of the week</caption>
+          <thead class="vh"><tr><th scope="col">Day</th><th scope="col">Hours</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monday</th><td>11 AM – 8:30 PM</td></tr>
+            <tr><th scope="row">Tuesday</th><td>11 AM – 8:30 PM</td></tr>
+            <tr><th scope="row">Wednesday</th><td>11 AM – 8:30 PM</td></tr>
+            <tr><th scope="row">Thursday</th><td>11 AM – 8:30 PM</td></tr>
+            <tr class="friday"><th scope="row">Friday</th><td>11 AM – 9 PM</td></tr>
+            <tr><th scope="row">Saturday</th><td>11 AM – 8:30 PM</td></tr>
+            <tr class="closed"><th scope="row">Sunday</th><td>Closed</td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="ess-block">
         <div class="ess-block-head">
@@ -846,36 +887,48 @@
       Verified Google Reviews
     </p>
     <div class="reviews-grid">
-      <a href="https://share.google/IngEXfzL92NriJYkP" target="_blank" rel="noopener" class="review-card" aria-label="Read Candi Kellar's Google review">
+      <article>
+        <a href="https://share.google/IngEXfzL92NriJYkP" target="_blank" rel="noopener" class="review-card" aria-label="Read Candi Kellar's Google review">
         <div class="review-stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">What a great place to eat. Very nostalgic! But the food is the best part! Friendly service and fresh cooked food!</p>
         <div class="review-byline">Candi Kellar <span class="review-date">&middot; 5 months ago</span></div>
       </a>
-      <a href="https://maps.app.goo.gl/56fbFnpvfzbgdtMz5" target="_blank" rel="noopener" class="review-card" aria-label="Read Kat Evans' Google review">
+      </article>
+      <article>
+        <a href="https://maps.app.goo.gl/56fbFnpvfzbgdtMz5" target="_blank" rel="noopener" class="review-card" aria-label="Read Kat Evans' Google review">
         <div class="review-stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Fried Food at it&rsquo;s Best. Never have had an old dirty oil taste no matter the time. I find that exceptional for a smaller place. My most loved feature is that they have Senior Specials on the Menu! Onion Rings are awesome!</p>
         <div class="review-byline">Kat Evans <span class="review-date">&middot; 5 months ago</span></div>
       </a>
-      <a href="https://share.google/LUNXFUoMXACmjIBmY" target="_blank" rel="noopener" class="review-card" aria-label="Read Spike Speedwell's Google review">
+      </article>
+      <article>
+        <a href="https://share.google/LUNXFUoMXACmjIBmY" target="_blank" rel="noopener" class="review-card" aria-label="Read Spike Speedwell's Google review">
         <div class="review-stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">There are always customers at Russ Restaurant every time we drive through Wagoner. Now I know why. Excellent food, friendly service, cozy clean little building. Today&rsquo;s special was chicken fried chicken with mashed potatoes and cream gravy, and fried okra. It was excellent!</p>
         <div class="review-byline">Spike Speedwell <span class="review-date">&middot; a year ago</span></div>
       </a>
-      <a href="https://share.google/YLnp5ZkYNXTFygbYP" target="_blank" rel="noopener" class="review-card" aria-label="Read J F's Google review">
+      </article>
+      <article>
+        <a href="https://share.google/YLnp5ZkYNXTFygbYP" target="_blank" rel="noopener" class="review-card" aria-label="Read J F's Google review">
         <div class="review-stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Wonderful restaurant, first visit as I was passing through town. Very friendly service and really good tea. I tried the chicken fried steak, with fried okra and a loaded baked potato. Excellent all the way around. Loved it!!</p>
         <div class="review-byline">J F <span class="review-date">&middot; a year ago</span></div>
       </a>
-      <a href="https://share.google/CZEWGw7AKfxKfepkK" target="_blank" rel="noopener" class="review-card" aria-label="Read Scott Keele's Google review">
+      </article>
+      <article>
+        <a href="https://share.google/CZEWGw7AKfxKfepkK" target="_blank" rel="noopener" class="review-card" aria-label="Read Scott Keele's Google review">
         <div class="review-stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">We called ahead and reserved seating for over 20 people! Super accommodating, had everything ready before we arrived. The food is fresh and just what you'd expect a country diner to offer. You get a lot of food for the money, for sure.</p>
         <div class="review-byline">Scott Keele <span class="review-date">&middot; 4 years ago</span></div>
       </a>
-      <a href="https://maps.app.goo.gl/VJBiSmAQ3dspfWWp9" target="_blank" rel="noopener" class="review-card" aria-label="Read Mrs. LC's Google review">
+      </article>
+      <article>
+        <a href="https://maps.app.goo.gl/VJBiSmAQ3dspfWWp9" target="_blank" rel="noopener" class="review-card" aria-label="Read Mrs. LC's Google review">
         <div class="review-stars" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Yes this food tastes just as good as it looks! Everything we had was so delicious, just like home cooking. Restaurant is very clean and well decorated. Skylie was our waitress and one of the best I ever had.</p>
         <div class="review-byline">Mrs. LC <span class="review-date">&middot; 6 years ago</span></div>
       </a>
+      </article>
     </div>
   </div>
 </section>
@@ -895,19 +948,29 @@
     <div class="panel active" role="tabpanel" id="p-start" aria-labelledby="t-start">
       <div class="menu-cols">
         <div class="m-cat">
-          <div class="m-cat-head">Just Getting Started</div>
-          <div class="m-row"><span class="m-name">Jalape&ntilde;o Cheese Bites</span><span class="m-price">7.49</span></div>
-          <div class="m-row"><span class="m-name">Fried Mushrooms</span><span class="m-price">8.49</span></div>
-          <div class="m-row"><span class="m-name">Bacon Cheese Fries</span><span class="m-price">7.49</span></div>
-          <div class="m-row"><span class="m-name">Fried Pickle Slices</span><span class="m-price">7.49</span></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Country Fries</span><span class="m-price">7.49</span></div><div class="m-desc">Golden fries smothered in gravy</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Sampler</span><span class="m-price">10.49</span></div><div class="m-desc">Fried Mushrooms, Pickle Slices &amp; Jalape&ntilde;o Cheese Bites</div></div>
+          <h3 class="m-cat-head">Just Getting Started</h3>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Jalape&ntilde;o Cheese Bites</td><td>$7.49</td></tr>
+            <tr><td>Fried Mushrooms</td><td>$8.49</td></tr>
+            <tr><td>Bacon Cheese Fries</td><td>$7.49</td></tr>
+            <tr><td>Fried Pickle Slices</td><td>$7.49</td></tr>
+            <tr><td>Country Fries<br><span class="m-desc">Golden fries smothered in gravy</span></td><td>$7.49</td></tr>
+            <tr><td>Sampler<br><span class="m-desc">Fried Mushrooms, Pickle Slices &amp; Jalape&ntilde;o Cheese Bites</span></td><td>$10.49</td></tr>
+          </tbody>
+          </table>
         </div>
         <div class="m-cat">
-          <div class="m-cat-head">Salads</div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Chicken Salad</span><span class="m-price">11.99</span></div><div class="m-desc">Grilled or crispy</div></div>
-          <div class="m-row"><span class="m-name">Chef Salad</span><span class="m-price">10.99</span></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Taco Salad</span><span class="m-price">11.99</span></div><div class="m-desc">Beef or chicken</div></div>
+          <h3 class="m-cat-head">Salads</h3>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Chicken Salad<br><span class="m-desc">Grilled or crispy</span></td><td>$11.99</td></tr>
+            <tr><td>Chef Salad</td><td>$10.99</td></tr>
+            <tr><td>Taco Salad<br><span class="m-desc">Beef or chicken</span></td><td>$11.99</td></tr>
+          </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -915,28 +978,38 @@
     <div class="panel" role="tabpanel" id="p-burg" aria-labelledby="t-burg" hidden>
       <div class="menu-cols">
         <div class="m-cat">
-          <div class="m-cat-head">Burgers &amp; Sandwiches</div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Chicken Sandwich</span><span class="m-price">7.99</span></div><div class="m-desc">Crispy or grilled</div></div>
-          <div class="m-row"><span class="m-name">Chicken Fried Steak Sandwich</span><span class="m-price">8.99</span></div>
-          <div class="m-row"><span class="m-name">Hot Ham &amp; Cheese</span><span class="m-price">6.99</span></div>
-          <div class="m-row"><span class="m-name">Grilled Cheese</span><span class="m-price">5.99</span></div>
-          <div class="m-row"><span class="m-name">Catfish Po'Boy</span><span class="m-price">8.99</span></div>
-          <div class="m-row"><span class="m-name">BLT</span><span class="m-price">6.99</span></div>
-          <div class="m-row"><span class="m-name">Bacon Grilled Cheese</span><span class="m-price">7.99</span></div>
-          <div class="m-row"><span class="m-name">Club Sandwich</span><span class="m-price">9.99</span></div>
-          <div class="m-row"><span class="m-name">Hamburger</span><span class="m-price">6.99</span></div>
-          <div class="m-row"><span class="m-name">Cheeseburger</span><span class="m-price">7.99</span></div>
-          <div class="m-row"><span class="m-name">Bacon Cheeseburger</span><span class="m-price">8.99</span></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Cheeseburger 2X</span><span class="m-price">9.99</span></div><div class="m-desc">Double meat, double cheese</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Bacon Cheeseburger 2X</span><span class="m-price">10.99</span></div><div class="m-desc">Double meat, double cheese, double bacon</div></div>
+          <h3 class="m-cat-head">Burgers &amp; Sandwiches</h3>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Chicken Sandwich<br><span class="m-desc">Crispy or grilled</span></td><td>$7.99</td></tr>
+            <tr><td>Chicken Fried Steak Sandwich</td><td>$8.99</td></tr>
+            <tr><td>Hot Ham &amp; Cheese</td><td>$6.99</td></tr>
+            <tr><td>Grilled Cheese</td><td>$5.99</td></tr>
+            <tr><td>Catfish Po'Boy</td><td>$8.99</td></tr>
+            <tr><td>BLT</td><td>$6.99</td></tr>
+            <tr><td>Bacon Grilled Cheese</td><td>$7.99</td></tr>
+            <tr><td>Club Sandwich</td><td>$9.99</td></tr>
+            <tr><td>Hamburger</td><td>$6.99</td></tr>
+            <tr><td>Cheeseburger</td><td>$7.99</td></tr>
+            <tr><td>Bacon Cheeseburger</td><td>$8.99</td></tr>
+            <tr><td>Cheeseburger 2X<br><span class="m-desc">Double meat, double cheese</span></td><td>$9.99</td></tr>
+            <tr><td>Bacon Cheeseburger 2X<br><span class="m-desc">Double meat, double cheese, double bacon</span></td><td>$10.99</td></tr>
+          </tbody>
+          </table>
         </div>
         <div class="m-cat">
-          <div class="m-cat-head">Specialty Sandwiches</div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">American Burger</span><span class="m-price">10.99</span></div><div class="m-desc">Two beef patties, kielbasa sausage, pepper jack &amp; BBQ sauce</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Patty Melt</span><span class="m-price">7.49</span></div><div class="m-desc">Grilled onions &amp; Swiss on wheat bread</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Monterey Jack Chicken</span><span class="m-price">8.99</span></div><div class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Monterey Jack Burger</span><span class="m-price">7.99</span></div><div class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Mushroom &amp; Swiss Burger</span><span class="m-price">7.99</span></div><div class="m-desc">Swiss, mushrooms &amp; mayo</div></div>
+          <h3 class="m-cat-head">Specialty Sandwiches</h3>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>American Burger<br><span class="m-desc">Two beef patties, kielbasa sausage, pepper jack &amp; BBQ sauce</span></td><td>$10.99</td></tr>
+            <tr><td>Patty Melt<br><span class="m-desc">Grilled onions &amp; Swiss on wheat bread</span></td><td>$7.49</td></tr>
+            <tr><td>Monterey Jack Chicken<br><span class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</span></td><td>$8.99</td></tr>
+            <tr><td>Monterey Jack Burger<br><span class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</span></td><td>$7.99</td></tr>
+            <tr><td>Mushroom &amp; Swiss Burger<br><span class="m-desc">Swiss, mushrooms &amp; mayo</span></td><td>$7.99</td></tr>
+          </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -944,15 +1017,20 @@
     <div class="panel" role="tabpanel" id="p-spec" aria-labelledby="t-spec" hidden>
       <div class="menu-cols">
         <div class="m-cat m-wide">
-          <div class="m-cat-head">Catfish Dinners &middot; Russ Specialty</div>
+          <h3 class="m-cat-head">Catfish Dinners &middot; Russ Specialty</h3>
           <div class="m-cat-note">Served with fries, brown beans, coleslaw &amp; jalape&ntilde;o hushpuppies</div>
-          <div class="m-row"><span class="m-name">4 Pc. Catfish</span><span class="m-price">12.99</span></div>
-          <div class="m-row"><span class="m-name">6 Pc. Catfish</span><span class="m-price">14.99</span></div>
-          <div class="m-row"><span class="m-name">Catfish (4) &amp; Shrimp (6)</span><span class="m-price">17.99</span></div>
-          <div class="m-row"><span class="m-name">Fish &amp; Boneless Chicken Combo</span><span class="m-price">12.99</span></div>
-          <div class="m-row"><span class="m-name">Blackened Catfish Dinner</span><span class="m-price">12.99</span></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Fried Shrimp Dinner</span><span class="m-price">12.99</span></div><div class="m-desc">6 pieces of fried shrimp</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Family Catch</span><span class="m-price">44.99</span></div><div class="m-desc">Serves 4&ndash;6 &middot; 1 lb catfish, pint mashed potatoes &amp; gravy or family fries, quart brown beans, quart coleslaw, dozen hushpuppies</div></div>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>4 Pc. Catfish</td><td>$12.99</td></tr>
+            <tr><td>6 Pc. Catfish</td><td>$14.99</td></tr>
+            <tr><td>Catfish (4) &amp; Shrimp (6)</td><td>$17.99</td></tr>
+            <tr><td>Fish &amp; Boneless Chicken Combo</td><td>$12.99</td></tr>
+            <tr><td>Blackened Catfish Dinner</td><td>$12.99</td></tr>
+            <tr><td>Fried Shrimp Dinner<br><span class="m-desc">6 pieces of fried shrimp</span></td><td>$12.99</td></tr>
+            <tr><td>Family Catch<br><span class="m-desc">Serves 4&ndash;6 &middot; 1 lb catfish, pint mashed potatoes &amp; gravy or family fries, quart brown beans, quart coleslaw, dozen hushpuppies</span></td><td>$44.99</td></tr>
+          </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -960,28 +1038,43 @@
     <div class="panel" role="tabpanel" id="p-din" aria-labelledby="t-din" hidden>
       <div class="menu-cols">
         <div class="m-cat">
-          <div class="m-cat-head">Chicken Dinners</div>
+          <h3 class="m-cat-head">Chicken Dinners</h3>
           <div class="m-cat-note">Choice of two sides and a roll or cornbread</div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">2 Pc. Chicken</span><span class="m-price">10.49</span></div><div class="m-desc">Breast &amp; leg</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">3 Pc. Chicken</span><span class="m-price">11.49</span></div><div class="m-desc">Breast, leg &amp; thigh</div></div>
-          <div class="m-row"><span class="m-name">4 Wing Dinner</span><span class="m-price">10.49</span></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Boneless Chicken</span><span class="m-price">11.49</span></div><div class="m-desc">Grilled or crispy &middot; Add gravy +.99</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Boneless Family Dinner</span><span class="m-price">32.99</span></div><div class="m-desc">Serves 4&ndash;6 &middot; 12 strips, mashed potatoes &amp; gravy or family fries, coleslaw, brown beans, 4 rolls</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">8 Pc. Chicken Pack</span><span class="m-price">32.99</span></div><div class="m-desc">Serves 4&ndash;6 &middot; 8 bone-in pieces, mashed potatoes &amp; gravy or family fries, brown beans, coleslaw, 4 rolls</div></div>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>2 Pc. Chicken<br><span class="m-desc">Breast &amp; leg</span></td><td>$10.49</td></tr>
+            <tr><td>3 Pc. Chicken<br><span class="m-desc">Breast, leg &amp; thigh</span></td><td>$11.49</td></tr>
+            <tr><td>4 Wing Dinner</td><td>$10.49</td></tr>
+            <tr><td>Boneless Chicken<br><span class="m-desc">Grilled or crispy &middot; Add gravy +$0.99</span></td><td>$11.49</td></tr>
+            <tr><td>Boneless Family Dinner<br><span class="m-desc">Serves 4&ndash;6 &middot; 12 strips, mashed potatoes &amp; gravy or family fries, coleslaw, brown beans, 4 rolls</span></td><td>$32.99</td></tr>
+            <tr><td>8 Pc. Chicken Pack<br><span class="m-desc">Serves 4&ndash;6 &middot; 8 bone-in pieces, mashed potatoes &amp; gravy or family fries, brown beans, coleslaw, 4 rolls</span></td><td>$32.99</td></tr>
+          </tbody>
+          </table>
         </div>
         <div class="m-cat">
-          <div class="m-cat-head">Family Favorites</div>
+          <h3 class="m-cat-head">Family Favorites</h3>
           <div class="m-cat-note">Choice of two sides and a roll or cornbread</div>
-          <div class="m-row"><span class="m-name">Chicken Fried Steak Dinner</span><span class="m-price">10.99</span></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Hamburger Steak</span><span class="m-price">10.99</span></div><div class="m-desc">Grilled onions &amp; brown gravy &middot; Add mushrooms +.99</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Pork Chop Dinner</span><span class="m-price">11.99</span></div><div class="m-desc">Grilled or fried</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">BBQ Chicken Dinner</span><span class="m-price">10.99</span></div><div class="m-desc">Grilled breast, monterey jack, BBQ sauce, jalape&ntilde;os, onion rings</div></div>
-          <div class="m-block"><div class="m-name-row"><span class="m-name">Open Face Sandwich</span><span class="m-price">10.99</span></div><div class="m-desc">Beef patty &amp; fries on bun smothered in brown gravy</div></div>
-          <div class="m-cat-head" style="margin-top:1.75rem;">Senior Menu</div>
-          <div class="m-cat-note">Age 60+ &middot; One side and a drink &middot; 8.99</div>
-          <div class="m-row"><span class="m-name">3 Piece Fish</span></div>
-          <div class="m-row"><span class="m-name">3 Piece Boneless Chicken</span></div>
-          <div class="m-block"><div class="m-name">1 Pork Chop</div><div class="m-desc">Grilled or fried</div></div>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Chicken Fried Steak Dinner</td><td>$10.99</td></tr>
+            <tr><td>Hamburger Steak<br><span class="m-desc">Grilled onions &amp; brown gravy &middot; Add mushrooms +$0.99</span></td><td>$10.99</td></tr>
+            <tr><td>Pork Chop Dinner<br><span class="m-desc">Grilled or fried</span></td><td>$11.99</td></tr>
+            <tr><td>BBQ Chicken Dinner<br><span class="m-desc">Grilled breast, monterey jack, BBQ sauce, jalape&ntilde;os, onion rings</span></td><td>$10.99</td></tr>
+            <tr><td>Open Face Sandwich<br><span class="m-desc">Beef patty &amp; fries on bun smothered in brown gravy</span></td><td>$10.99</td></tr>
+          </tbody>
+          </table>
+          <h3 class="m-cat-head" style="margin-top:1.75rem;">Senior Menu</h3>
+          <div class="m-cat-note">Age 60+ &middot; One side and a drink &middot; $8.99</div>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>3 Piece Fish</td><td>$8.99</td></tr>
+            <tr><td>3 Piece Boneless Chicken</td><td>$8.99</td></tr>
+            <tr><td>1 Pork Chop<br><span class="m-desc">Grilled or fried</span></td><td>$8.99</td></tr>
+          </tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -989,44 +1082,59 @@
     <div class="panel" role="tabpanel" id="p-sides" aria-labelledby="t-sides" hidden>
       <div class="menu-cols">
         <div class="m-cat">
-          <div class="m-cat-head">Sides</div>
-          <div class="m-cat-note">Add to any entr&eacute;e &middot; 3.49</div>
-          <div class="m-row"><span class="m-name">Tater Tots</span></div>
-          <div class="m-row"><span class="m-name">Coleslaw</span></div>
-          <div class="m-row"><span class="m-name">French Fries</span></div>
-          <div class="m-row"><span class="m-name">Fried Okra</span></div>
-          <div class="m-row"><span class="m-name">Mashed Potatoes</span></div>
-          <div class="m-row"><span class="m-name">Onion Rings</span></div>
-          <div class="m-row"><span class="m-name">Garden Salad</span></div>
-          <div class="m-row"><span class="m-name">Brown Beans</span></div>
-          <div class="m-row"><span class="m-name">Pasta Salad</span></div>
-          <div class="m-row"><span class="m-name">Cottage Cheese</span></div>
-          <div class="m-row"><span class="m-name">Jalape&ntilde;o Hushpuppies</span></div>
-          <div class="m-row"><span class="m-name">Veggie of the Day</span></div>
-          <div class="m-row"><span class="m-name">Baked Potato</span></div>
-          <div class="m-row"><span class="m-name">Loaded Baked Potato</span><span class="m-price">+2.49</span></div>
+          <h3 class="m-cat-head">Sides</h3>
+          <div class="m-cat-note">Add to any entr&eacute;e &middot; $3.49</div>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Tater Tots</td><td>$3.49</td></tr>
+            <tr><td>Coleslaw</td><td>$3.49</td></tr>
+            <tr><td>French Fries</td><td>$3.49</td></tr>
+            <tr><td>Fried Okra</td><td>$3.49</td></tr>
+            <tr><td>Mashed Potatoes</td><td>$3.49</td></tr>
+            <tr><td>Onion Rings</td><td>$3.49</td></tr>
+            <tr><td>Garden Salad</td><td>$3.49</td></tr>
+            <tr><td>Brown Beans</td><td>$3.49</td></tr>
+            <tr><td>Pasta Salad</td><td>$3.49</td></tr>
+            <tr><td>Cottage Cheese</td><td>$3.49</td></tr>
+            <tr><td>Jalape&ntilde;o Hushpuppies</td><td>$3.49</td></tr>
+            <tr><td>Veggie of the Day</td><td>$3.49</td></tr>
+            <tr><td>Baked Potato</td><td>$3.49</td></tr>
+            <tr><td>Loaded Baked Potato</td><td>+$2.49</td></tr>
+          </tbody>
+          </table>
         </div>
         <div>
           <div class="m-cat">
-            <div class="m-cat-head">&Agrave; La Carte</div>
-            <div class="m-row"><span class="m-name">Fish (1)</span><span class="m-price">2.49</span></div>
-            <div class="m-row"><span class="m-name">Boneless Strip (1)</span><span class="m-price">2.49</span></div>
-            <div class="m-row"><span class="m-name">Shrimp (1)</span><span class="m-price">2.49</span></div>
-            <div class="m-row"><span class="m-name">Beef Patty (1)</span><span class="m-price">2.49</span></div>
-            <div class="m-row"><span class="m-name">Baked Potato</span><span class="m-price">4.99</span></div>
-            <div class="m-row"><span class="m-name">Onions</span><span class="m-price">.99</span></div>
-            <div class="m-row"><span class="m-name">Side of Gravy</span><span class="m-price">1.49</span></div>
-            <div class="m-row"><span class="m-name">Ranch (8 oz.)</span><span class="m-price">1.99</span></div>
+            <h3 class="m-cat-head">&Agrave; La Carte</h3>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Fish (1)</td><td>$2.49</td></tr>
+            <tr><td>Boneless Strip (1)</td><td>$2.49</td></tr>
+            <tr><td>Shrimp (1)</td><td>$2.49</td></tr>
+            <tr><td>Beef Patty (1)</td><td>$2.49</td></tr>
+            <tr><td>Baked Potato</td><td>$4.99</td></tr>
+            <tr><td>Onions</td><td>$0.99</td></tr>
+            <tr><td>Side of Gravy</td><td>$1.49</td></tr>
+            <tr><td>Ranch (8 oz.)</td><td>$1.99</td></tr>
+          </tbody>
+          </table>
           </div>
           <div class="m-cat" style="margin-top:1.75rem;">
-            <div class="m-cat-head">Desserts &amp; Drinks</div>
-            <div class="m-row"><span class="m-name">Chocolate Meringue</span><span class="m-price">4.99</span></div>
-            <div class="m-block"><div class="m-name-row"><span class="m-name">Cobbler</span><span class="m-price">4.99</span></div><div class="m-desc">Add ice cream +1.49</div></div>
-            <div class="m-row"><span class="m-name">Coconut Cr&egrave;me Pie</span><span class="m-price">4.99</span></div>
-            <div class="m-row"><span class="m-name">Ice Cream</span><span class="m-price">1.49</span></div>
-            <div class="m-block"><div class="m-name-row"><span class="m-name">Tea</span><span class="m-price">2.89 / 3.29</span></div><div class="m-desc">16 oz. / 32 oz.</div></div>
-            <div class="m-block"><div class="m-name-row"><span class="m-name">Soda</span><span class="m-price">2.89 / 3.29</span></div><div class="m-desc">16 oz. / 32 oz.</div></div>
-            <div class="m-row"><span class="m-name">Coffee</span><span class="m-price">2.29</span></div>
+            <h3 class="m-cat-head">Desserts &amp; Drinks</h3>
+          <table class="m-table">
+            <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+            <tr><td>Chocolate Meringue</td><td>$4.99</td></tr>
+            <tr><td>Cobbler<br><span class="m-desc">Add ice cream +$1.49</span></td><td>$4.99</td></tr>
+            <tr><td>Coconut Cr&egrave;me Pie</td><td>$4.99</td></tr>
+            <tr><td>Ice Cream</td><td>$1.49</td></tr>
+            <tr><td>Tea<br><span class="m-desc">16 oz. / 32 oz.</span></td><td>$2.89 / $3.29</td></tr>
+            <tr><td>Soda<br><span class="m-desc">16 oz. / 32 oz.</span></td><td>$2.89 / $3.29</td></tr>
+            <tr><td>Coffee</td><td>$2.29</td></tr>
+          </tbody>
+          </table>
           </div>
         </div>
       </div>
