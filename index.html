@@ -195,6 +195,12 @@
       flex-direction: column; gap: 5px;
       align-items: center; justify-content: center;
       width: 44px; height: 44px; position: absolute; right: 1rem;
+      animation: navToggleBounce 1.8s ease-in-out infinite;
+    }
+    .nav-toggle[aria-expanded="true"] { animation: none; }
+    @keyframes navToggleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(4px); }
     }
     .nav-toggle span {
       display: block; width: 22px; height: 2px;
@@ -357,6 +363,11 @@
       margin: 16px auto 16px;
       color: rgba(246,241,229,0.55);
       pointer-events: none;
+      animation: heroEdgeBounce 1.8s ease-in-out infinite;
+    }
+    @keyframes heroEdgeBounce {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(6px); opacity: 1; }
     }
     .hero-edge svg {
       width: 100%; height: 100%;
