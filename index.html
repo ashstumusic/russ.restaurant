@@ -1276,17 +1276,17 @@ tabs.forEach(t => {
 document.getElementById('yr').textContent = new Date().getFullYear();
 
 (function(){
-  const reviews = [
-    { text: "What a great place to eat. Very nostalgic! But the food is the best part! Friendly service and fresh cooked food!", by: "Candi Kellar" },
-    { text: "Fried Food at it's Best. Never have had an old dirty oil taste no matter the time. I find that exceptional for a smaller place. My most loved feature is that they have Senior Specials on the Menu! Onion Rings are awesome!", by: "Kat Evans" },
-    { text: "There are always customers at Russ Restaurant every time we drive through Wagoner. Now I know why. Excellent food, friendly service, cozy clean little building.", by: "Spike Speedwell" },
-    { text: "Wonderful restaurant, first visit as I was passing through town. Very friendly service and really good tea. I tried the chicken fried steak, with fried okra and a loaded baked potato. Excellent all the way around. Loved it!!", by: "J F" },
-    { text: "We called ahead and reserved seating for over 20 people! Super accommodating, had everything ready before we arrived. The food is fresh and just what you'd expect a country diner to offer. You get a lot of food for the money, for sure.", by: "Scott Keele" },
-    { text: "Yes this food tastes just as good as it looks! Everything we had was so delicious — just like home cooking. Restaurant is very clean and well decorated. Skylie was our waitress and one of the best I ever had.", by: "Mrs. LC" }
-  ];
-  const r = reviews[Math.floor(Math.random() * reviews.length)];
-  document.getElementById('fr-text').textContent = r.text;
-  document.getElementById('fr-byline').textContent = r.by + ' — Google Review';
+  /* Pull the featured quote from the review grid's own markup instead
+     of keeping a second hardcoded copy of the same six reviews — two
+     sources of truth for identical content had already drifted (one
+     review was truncated in the old array, another had an apostrophe
+     encoded differently) without anyone editing either on purpose. */
+  const cards = document.querySelectorAll('.review-card');
+  const card = cards[Math.floor(Math.random() * cards.length)];
+  const text = card.querySelector('.review-text').textContent;
+  const name = card.querySelector('.review-byline').childNodes[0].textContent.trim();
+  document.getElementById('fr-text').textContent = text;
+  document.getElementById('fr-byline').textContent = name + ' — Google Review';
 })();
 
 /* Every "Get Directions" link (footer + hours/location) defaults to
