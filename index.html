@@ -1072,7 +1072,9 @@ document.querySelectorAll('time.review-date').forEach(t => {
   btn.addEventListener('click', () => {
     if (queue) { showBatch(); return; }
     btn.disabled = true; btn.textContent = 'Loading reviews\u2026';
-    fetch('reviews.json').then(res => { if (!res.ok) throw new Error(res.status); return res.json(); }).then(data => {
+    /* Bump this version whenever reviews.json changes, so browsers
+       don't keep showing a cached older copy of the archive. */
+    fetch('reviews.json?v=2026-11-30-3').then(res => { if (!res.ok) throw new Error(res.status); return res.json(); }).then(data => {
       const rest = data.reviews.filter(r => !r.featured);
       queue = rest.filter(r => r.text);
       silent = rest.length - queue.length;
