@@ -560,7 +560,7 @@
   <div class="hero-inner">
     <div class="hero-pills">
       <p class="status-pill open-status" hidden><span class="status-dot" aria-hidden="true"></span><span class="status-text"></span></p>
-      <a class="status-pill stars-pill" href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span><span class="five-total">459</span> five-star reviews</span></a>
+      <a class="status-pill stars-pill" href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span><span class="five-total">464</span> five-star reviews</span></a>
     </div>
     <h1>
       <span class="hero-name">Russ Restaurant <span class="hero-place">Wagoner, Oklahoma</span></span>
@@ -854,8 +854,8 @@
 <section class="reviews" id="reviews" aria-labelledby="reviews-h">
   <div class="wrap">
     <h2 id="reviews-h" class="section-h reveal">What people say.</h2>
-    <p class="reviews-count reveal"><span class="five-total">459</span> five-star reviews</p>
-    <p class="reviews-source reveal">444 on Google and 15 on Yelp, counted <time datetime="2026-11-30">November 30, 2026</time>.</p>
+    <p class="reviews-count reveal"><span class="five-total">464</span> five-star reviews</p>
+    <p class="reviews-source reveal">444 on Google, 15 on Yelp and 5 on MenuPix, counted <time datetime="2026-11-30">November 30, 2026</time>.</p>
     <div class="reviews-grid">
       <article>
         <a href="https://share.google/IngEXfzL92NriJYkP" target="_blank" rel="noopener" class="review-card" aria-label="Read Candi Kellar's Google review">
@@ -1022,7 +1022,7 @@ document.querySelectorAll('time.review-date').forEach(t => {
   const note = document.getElementById('reviews-note');
   if (!btn || !grid || !window.fetch) return;
   const BATCH = 12;
-  const SOURCES = { google: 'Google', yelp: 'Yelp' };
+  const SOURCES = { google: 'Google', yelp: 'Yelp', menupix: 'MenuPix' };
   let queue = null, silent = 0;
   btn.hidden = false;
 
