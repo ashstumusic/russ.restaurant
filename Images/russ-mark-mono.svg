@@ -1,23 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 140" role="img" aria-labelledby="t">
   <title id="t">Russ Restaurant catfish</title>
-  <circle cx="60" cy="60" r="56" fill="#FBF3E2" stroke="#1B1A17" stroke-width="4"/>
-  <g transform="translate(61 61) scale(0.86) rotate(-22) translate(-59 -60)" stroke="#1B1A17" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-    <!-- forked tail -->
-    <path d="M32 60 L11 41 C19 54 19 66 11 79 Z" fill="#1B1A17"/>
-    <!-- dorsal and belly fins -->
-    <path d="M46 45 L51 30 C60 31 66 36 68 42 Z" fill="#1B1A17"/>
-    <path d="M56 76 L59 88 C66 87 71 83 73 78 Z" fill="#1B1A17"/>
-    <!-- body: slim at the tail, broad flat catfish head -->
-    <path d="M28 60 C40 43 66 37 87 44 C100 49 100 71 87 76 C66 83 40 77 28 60 Z" fill="#1B1A17"/>
-    <!-- pale belly -->
-    <path d="M40 67 C56 77 76 77 90 69 C76 72 56 72 40 67 Z" fill="#FBF3E2" stroke="none"/>
+  <g stroke="#1B1A17" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <!-- the sign's left-pointing arrow -->
+    <path d="M4 70 L146 4 L165 136 Z" fill="#FBF3E2"/>
+    <!-- fan tail -->
+    <path d="M94 95 C80 92 64 82 50 66 C59 80 64 92 68 102 C62 111 60 122 62 134 C72 120 86 112 100 109 Z" fill="#1B1A17"/>
+    <path d="M90 99 C79 97 68 90 59 80 M90 104 C80 109 71 117 66 125" fill="none" stroke="#FBF3E2" stroke-width="1.8"/>
+    <!-- fins: under the chin, along the back edge, under the belly -->
+    <path d="M120 67 L103 65 C106 73 113 77 120 77 Z" fill="#1B1A17"/>
+    <path d="M156 56 L165 60 L160 68 L167 76 L158 85 Z" fill="#1B1A17"/>
+    <path d="M127 117 L118 132 C128 132 136 127 139 115 Z" fill="#1B1A17"/>
+    <!-- body: big head up top, thick body curling round to the tail -->
+    <path d="M113 30 C116 18 142 15 150 30 C158 44 160 72 154 94 C148 112 128 122 108 112 L96 106 L92 96 C102 96 112 90 118 78 C121 70 123 66 122 62 C112 62 103 54 105 44 C106 38 109 34 113 30 Z" fill="#1B1A17"/>
+    <!-- pale face and belly on the outside of the curve -->
+    <path d="M115 33 C118 25 135 22 141 32 C150 46 153 72 148 92 C143 107 128 114 112 107 C124 104 134 94 136 80 C138 68 134 60 128 56 C126 60 124 61 122 61 C113 60 106.5 53 108 45 C109 40 112 36 115 33 Z" fill="#FBF3E2" stroke-width="2"/>
     <!-- whiskers -->
-    <path d="M93 52 C100 48 104 42 103 35" fill="none"/>
-    <path d="M96 60 C103 60 108 65 109 72" fill="none"/>
-    <path d="M88 75 C92 81 91 88 87 92" fill="none"/>
-    <!-- eye and smile -->
-    <circle cx="80" cy="54" r="4.4" fill="#FBF3E2" stroke-width="2.5"/>
-    <circle cx="81" cy="54" r="1.5" fill="#1B1A17" stroke="none"/>
-    <path d="M81 65 C86 69 92 67 94 61" fill="none" stroke="#FBF3E2" stroke-width="2.5"/>
+    <path d="M128 19 C127 9 119 4 110 7" fill="none"/>
+    <path d="M147 26 C153 20 161 20 168 25" fill="none"/>
+    <path d="M116 24 C111 19 105 21 102 26" fill="none"/>
+    <!-- eyes and smile -->
+    <ellipse cx="120" cy="37" rx="2.6" ry="4.6" fill="#1B1A17" stroke="none"/>
+    <ellipse cx="129.5" cy="36" rx="2.6" ry="4.6" fill="#1B1A17" stroke="none"/>
+    <path d="M111 48 C117 59 135 60 142 47" fill="none" stroke-width="2.5"/>
+    <path d="M125.5 50 L126 56" fill="none" stroke-width="2"/>
   </g>
 </svg>
