@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="t">
+  <title id="t">Russ Restaurant catfish</title>
+  <circle cx="60" cy="60" r="56" fill="#F2B632" stroke="#1B1A17" stroke-width="4"/>
+  <g transform="translate(61 61) scale(0.86) rotate(-22) translate(-59 -60)" stroke="#1B1A17" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- forked tail -->
+    <path d="M32 60 L11 41 C19 54 19 66 11 79 Z" fill="#12355B"/>
+    <!-- dorsal and belly fins -->
+    <path d="M46 45 L51 30 C60 31 66 36 68 42 Z" fill="#12355B"/>
+    <path d="M56 76 L59 88 C66 87 71 83 73 78 Z" fill="#12355B"/>
+    <!-- body: slim at the tail, broad flat catfish head -->
+    <path d="M28 60 C40 43 66 37 87 44 C100 49 100 71 87 76 C66 83 40 77 28 60 Z" fill="#12355B"/>
+    <!-- pale belly -->
+    <path d="M40 67 C56 77 76 77 90 69 C76 72 56 72 40 67 Z" fill="#FBF3E2" stroke="none"/>
+    <!-- whiskers -->
+    <path d="M93 52 C100 48 104 42 103 35" fill="none"/>
+    <path d="M96 60 C103 60 108 65 109 72" fill="none"/>
+    <path d="M88 75 C92 81 91 88 87 92" fill="none"/>
+    <!-- eye and smile -->
+    <circle cx="80" cy="54" r="4.4" fill="#FBF3E2" stroke-width="2.5"/>
+    <circle cx="81" cy="54" r="1.5" fill="#1B1A17" stroke="none"/>
+    <path d="M81 65 C86 69 92 67 94 61" fill="none" stroke="#FBF3E2" stroke-width="2.5"/>
+  </g>
+</svg>
