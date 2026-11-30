@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#FBF3E2">
+  <meta name="color-scheme" content="only light">
   <title>Russ Restaurant | Catfish &amp; Home Cooking in Wagoner, OK</title>
   <meta name="description" content="Family-run home cooking at 609 E Cherokee St in Wagoner, OK. Hand-breaded catfish, fried chicken, and chicken-fried steaks. Open Monday–Saturday from 11 AM. Call ahead: (918) 201-7000.">
   <link rel="canonical" href="https://russ.restaurant/">
@@ -125,7 +126,7 @@
        Sizes are in rem so the page follows the reader's own text-size
        setting and survives 200% zoom. */
     :root {
-      color-scheme: light;
+      color-scheme: only light;
       --paper: #FBF3E2;
       --card:  #FFFBF2;
       --ink:   #1B1A17;
@@ -144,15 +145,19 @@
       --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2rem; --s5: 2.5rem;
       --s6: 3rem; --s8: 4rem; --s12: 6rem;
       --wide: 70rem;
-      --gutter: clamp(1rem, 4vw, 2rem);
-      --section: clamp(3.5rem, 8vw, 6rem);
+      /* plain values first; fluid ones only where clamp() exists */
+      --gutter: 1.25rem;
+      --section: 4rem;
       --bar-h: 4.25rem;
 
       --display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
       --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+    @supports (width: clamp(1rem, 2vw, 3rem)) {
+      :root { --gutter: clamp(1rem, 4vw, 2rem); --section: clamp(3.5rem, 8vw, 6rem); }
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; scroll-padding-bottom: 5.5rem; -webkit-text-size-adjust: 100%; }
     body {
       font-family: var(--body);
       font-size: 1.0625rem; line-height: 1.6;
@@ -191,9 +196,9 @@
       font-weight: 800; font-stretch: 78%;
       font-variation-settings: "wdth" 78;
       line-height: 0.98; letter-spacing: -0.015em;
-      text-wrap: balance;
+      text-wrap: balance; overflow-wrap: break-word;
     }
-    .section-h { font-size: clamp(2.5rem, 7vw, 4.5rem); margin-bottom: var(--s3); }
+    .section-h { font-size: 2.5rem; font-size: clamp(2.5rem, 7vw, 4.5rem); margin-bottom: var(--s3); }
     .lede { font-size: 1.1875rem; color: var(--slate); max-width: 38rem; }
     /* Body links are underlined: colour alone never marks a link. */
     .prose-link { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
@@ -231,7 +236,7 @@
       min-height: 4rem;
     }
     .wordmark { display: inline-flex; align-items: baseline; gap: 0.5rem; text-decoration: none; color: var(--ink); }
-    .wordmark { align-items: center; }
+    .wordmark { align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
     .wordmark img { display: block; flex-shrink: 0; }
     .wordmark b { font-family: var(--display); font-weight: 800; font-variation-settings: "wdth" 78; font-size: 1.875rem; line-height: 1; letter-spacing: -0.02em; }
     .wordmark b::after { content: '.'; color: var(--red); }
@@ -248,8 +253,10 @@
     /* ── HERO ── answers the three questions people arrive with
        (are you open, what do you serve, where are you) before they
        scroll, and offers exactly two next steps. */
-    .hero { padding: clamp(2rem, 6vw, 4.5rem) 0 var(--section); }
+    .hero { padding: 2rem; padding: clamp(2rem, 6vw, 4.5rem) 0 var(--section); }
     .hero-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: var(--s8); align-items: center; }
+    /* grid children may shrink below their content's natural width */
+    .hero-grid > *, .visit-grid > *, .visit-side > *, .known-grid > *, .reviews-grid > * { min-width: 0; }
     .status-chip {
       display: inline-flex; align-items: center; gap: 0.5rem;
       padding: 0.375rem 0.875rem; border: var(--line); border-radius: 999px;
@@ -262,11 +269,11 @@
        can't tell the two colours apart. */
     .status-dot { width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #1E7A46; border: 2px solid var(--ink); flex-shrink: 0; }
     .open-status.is-closed .status-dot { background: var(--red); border-radius: 2px; }
-    .hero h1 { font-size: clamp(3.5rem, 12.5vw, 8rem); line-height: 0.9; letter-spacing: -0.025em; }
+    .hero h1 { font-size: 3rem; font-size: clamp(2.25rem, 12.5vw, 8rem); line-height: 0.9; letter-spacing: -0.025em; }
     .hero-name { display: block; font-family: var(--body); font-stretch: 100%; font-variation-settings: normal; font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; line-height: 1.4; margin-bottom: var(--s2); }
     .hero-name span { color: var(--slate); font-weight: 600; }
     .mark { background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 82% / 100% 34%; padding: 0 0.06em; margin: 0 -0.06em; }
-    .hero-sub { font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.5; color: var(--slate); max-width: 34rem; margin-top: var(--s3); }
+    .hero-sub { font-size: 1.125rem; font-size: clamp(1.125rem, 2vw, 1.3125rem); line-height: 1.5; color: var(--slate); max-width: 34rem; margin-top: var(--s3); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 
     /* The "ticket": today's essentials on one card, like the check
@@ -282,7 +289,7 @@
     .ticket dl > div { padding: 0.75rem 0; border-top: 2px dashed rgba(27,26,23,0.35); }
     .ticket dt { font-size: 0.875rem; font-weight: 700; color: var(--slate); }
     .ticket dd { font-size: 1.1875rem; font-weight: 700; line-height: 1.35; }
-    .ticket dd a { color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .ticket dd a { display: inline-block; padding: 0.625rem 0; margin: -0.375rem 0; color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
     .ticket dd a:hover { color: var(--red); }
     .stamp {
       position: absolute; top: -2.25rem; right: -1rem;
@@ -294,7 +301,7 @@
     }
     .stamp:hover { transform: rotate(0deg) scale(1.04); }
     .stamp b { font-family: var(--display); font-variation-settings: "wdth" 78; font-weight: 800; font-size: 2.125rem; line-height: 1; }
-    .stamp span { font-size: 0.75rem; font-weight: 700; line-height: 1.15; }
+    .stamp span { font-size: 0.8125rem; font-weight: 700; line-height: 1.15; }
     .stamp svg { width: 1rem; height: 1rem; fill: var(--ink); margin-bottom: 0.125rem; }
 
     /* Tablecloth edge: pure decoration, hidden from assistive tech. */
@@ -354,8 +361,8 @@
     .m-body { padding: 0.5rem 1.25rem 1rem; }
     .m-cat-note { font-size: 0.9375rem; font-weight: 600; color: var(--red); padding-top: 0.5rem; }
     .m-table { width: 100%; border-collapse: collapse; }
-    .m-table td { font-weight: 700; vertical-align: baseline; padding: 0.625rem 0; border-bottom: 1px solid rgba(27,26,23,0.14); }
-    .m-table tr:last-child td { border-bottom: none; }
+    .m-table th, .m-table td { font-weight: 700; text-align: left; vertical-align: baseline; padding: 0.625rem 0; border-bottom: 1px solid rgba(27,26,23,0.14); }
+    .m-table tr:last-child th, .m-table tr:last-child td { border-bottom: none; }
     .m-table td:last-child { text-align: right; white-space: nowrap; padding-left: var(--s2); font-variant-numeric: tabular-nums; }
     .m-desc { display: block; font-size: 0.9375rem; font-weight: 400; color: var(--slate); line-height: 1.45; }
 
@@ -364,7 +371,7 @@
     .quote blockquote { max-width: 56rem; margin: 0 auto; text-align: center; }
     .quote-stars { display: inline-flex; gap: 0.25rem; margin-bottom: var(--s3); }
     .quote-stars svg { width: 1.5rem; height: 1.5rem; fill: var(--gold); }
-    .fr-text { font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 700; font-size: clamp(1.5rem, 3.6vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
+    .fr-text { font-family: var(--display); font-variation-settings: "wdth" 84; font-weight: 700; font-size: 1.5rem; font-size: clamp(1.5rem, 3.6vw, 2.5rem); line-height: 1.15; text-wrap: balance; }
     .fr-text::before { content: '\201C'; } .fr-text::after { content: '\201D'; }
     .fr-byline { display: block; margin-top: var(--s3); font-style: normal; font-weight: 700; color: var(--gold); }
 
@@ -384,6 +391,7 @@
     .hours-list .today th, .hours-list .today td { font-weight: 700; background: var(--gold); }
     .hours-list .today th::after { content: ' \00B7  Today'; font-weight: 700; }
     .ess-address, .ess-phone { display: block; font-family: var(--display); font-variation-settings: "wdth" 78; font-weight: 800; font-size: 1.875rem; line-height: 1.1; color: var(--blue); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; margin-bottom: var(--s2); }
+    .ess-address, .ess-phone { width: -moz-fit-content; width: fit-content; padding: 0.5625rem 0; }
     .ess-address:hover, .ess-phone:hover { color: var(--red); }
     .card-note { color: var(--slate); }
 
@@ -393,8 +401,12 @@
     .reviews-count .five-total { background: var(--gold); padding: 0 0.25em; border-radius: 0.25rem; }
     .reviews-source { color: var(--slate); margin: 0.25rem 0 var(--s4); }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); align-items: start; }
+    /* The whole card is clickable, but the link itself is the
+       reviewer's name. A screen reader hears the review as normal
+       text and then one clearly named link, instead of one giant
+       link that hides the review. */
     .review-card {
-      display: block; text-decoration: none; color: inherit;
+      position: relative; display: block; color: inherit;
       background: var(--paper); border: var(--line); border-radius: var(--radius);
       box-shadow: var(--shadow-sm); padding: var(--s3);
       transition: transform 0.12s, box-shadow 0.12s;
@@ -404,6 +416,10 @@
     .review-stars svg { width: 1.125rem; height: 1.125rem; fill: var(--gold); stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
     .review-text { margin-bottom: 0.75rem; overflow-wrap: anywhere; }
     .review-byline { font-size: 0.9375rem; font-weight: 700; }
+    .review-link { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+    .review-link::after { content: ''; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: var(--radius); }
+    .review-link:focus-visible { outline: none; }
+    .review-link:focus-visible::after { outline: 3px solid var(--blue); outline-offset: 3px; }
     .review-date, .review-src { color: var(--slate); font-weight: 400; }
     .reviews-note { color: var(--slate); text-align: center; margin-top: var(--s4); }
     .reviews-note[hidden] { display: none; }
@@ -441,7 +457,7 @@
     .phone-modal-close { position: absolute; top: 0.5rem; right: 0.5rem; width: 3rem; height: 3rem; border: none; background: transparent; color: var(--ink); font-size: 1.75rem; line-height: 1; cursor: pointer; border-radius: 50%; }
     .phone-modal-close:hover { background: var(--gold); }
     .phone-modal p { font-weight: 700; color: var(--slate); margin-bottom: 0.5rem; }
-    .phone-modal-number { display: block; font-family: var(--display); font-variation-settings: "wdth" 78; font-weight: 800; font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: 1.05; color: var(--blue); }
+    .phone-modal-number { display: block; font-family: var(--display); font-variation-settings: "wdth" 78; font-weight: 800; font-size: 2.25rem; font-size: clamp(2.25rem, 6vw, 3.5rem); line-height: 1.05; color: var(--blue); }
 
     /* ── WIDE SCREENS ── */
     @media (min-width: 56.25em) {
@@ -465,6 +481,84 @@
       .top-links a { padding: 0 0.5rem; }
       .hero-actions .btn { flex: 1 1 100%; }
       .phone-modal { padding: var(--s6) var(--s3); }
+    }
+
+    /* ── SMALL AND UNUSUAL SCREENS ──────────────────────────────
+       Narrow phones, folded cover screens, feature phones and 200%
+       zoom all land here. Breakpoints are in em, so zooming text
+       triggers them the same way a small screen does. */
+    @media (max-width: 26em) {
+      /* icon above word, so three actions fit side by side */
+      .cta-bar { grid-template-columns: 1fr 1fr 1fr; gap: 0.375rem; padding-left: 0.375rem; padding-right: 0.375rem; }
+      .cta-bar .btn { flex-direction: column; gap: 0.125rem; font-size: 0.875rem; padding: 0.25rem; min-height: 3.5rem; }
+      /* header stays on one row down to a 320px phone */
+      .top-inner { gap: 0.5rem; }
+      .top-links a { padding: 0 0.375rem; }
+      .wordmark img { width: 2.75rem; height: auto; }
+      .wordmark b { font-size: 1.625rem; }
+      /* keep the first screen for the answer and the two buttons */
+      .hero { padding-top: 1.25rem; }
+      .status-chip { margin-bottom: var(--s2); }
+      .hero-name { margin-bottom: 0.5rem; }
+      .hero-sub { margin-top: var(--s2); font-size: 1.0625rem; }
+      .hero-actions { margin-top: 1.25rem; gap: 0.625rem; flex-wrap: nowrap; }
+      .hero-actions .btn { flex: 1 1 0; min-height: 3.25rem; padding: 0.5rem 0.625rem; font-size: 1rem; }
+      .stamp { width: 6.25rem; height: 6.25rem; top: -2rem; }
+      .stamp b { font-size: 1.75rem; }
+      .ticket h2 { padding-right: 5.5rem; }
+      .m-cat > summary { padding: 0.75rem 1rem; }
+      .m-body { padding: 0.5rem 1rem 0.75rem; }
+      .m-cat-head { font-size: 1.375rem; }
+      .ess-address, .ess-phone { font-size: 1.5rem; }
+    }
+    @media (max-width: 22em) {
+      /* the fish alone is the home link; the name is in the headline below */
+      .wordmark b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+    }
+    @media (max-width: 18em) {
+      /* 240px feature phones and smartwatches: one plain column */
+      :root { --gutter: 0.625rem; }
+      body { font-size: 1rem; }
+      /* too little screen to pin a header to */
+      .top { position: static; }
+      html { scroll-padding-top: 0.5rem; }
+      .ticket dd, .review-text, .m-table th, h1, h2, h3 { overflow-wrap: anywhere; }
+      .top-inner, .top-nav, .top-links { flex-wrap: wrap; row-gap: 0; }
+      .hero-actions { flex-wrap: wrap; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .wordmark img { width: 2.25rem; height: auto; }
+      .top-links a { min-height: 2.75rem; padding: 0 0.375rem; }
+      .cta-bar .btn svg { display: none; }
+      .cta-bar .btn { font-size: 0.8125rem; min-height: 3rem; }
+      .stamp { position: static; transform: none; margin: 0 0 0.75rem; width: auto; height: auto; border-radius: var(--radius); flex-direction: row; gap: 0.375rem; padding: 0.375rem 0.5rem; }
+      .stamp span br { display: none; }
+      .ticket { padding: var(--s2); box-shadow: 4px 4px 0 var(--ink); }
+      .ticket h2 { padding-right: 0; }
+      .known-grid li, .card, .review-card { padding: var(--s2); }
+      .m-count { font-size: 0; gap: 0; }
+      .menu-jump a { padding: 0 0.625rem; }
+      .hours-list th, .hours-list td { padding-left: 0.25rem; padding-right: 0.25rem; }
+      .hours-list .today th::after { content: ''; }
+    }
+    /* Short screens (a phone on its side, a split-screen window, an
+       800x480 seatback): don't spend a third of the height on bars. */
+    @media (max-height: 30em) {
+      .top { position: static; }
+      html { scroll-padding-top: 1rem; }
+      .cta-bar .btn { flex-direction: row; min-height: 2.75rem; gap: 0.375rem; }
+      .hero { padding-top: 1.5rem; }
+      .hero h1 { font-size: 2.25rem; font-size: clamp(1.75rem, min(15vh, 12.5vw), 4.5rem); }
+    }
+    /* Very large and far-away screens (TVs, 4K monitors at 100%,
+       kiosks): scale the whole layout up instead of leaving a small
+       page floating in the middle. */
+    @media (min-width: 120em) { html { font-size: 118.75%; } }
+    @media (min-width: 160em) { html { font-size: 150%; } }
+    @media (min-width: 220em) { html { font-size: 200%; } }
+    /* Touch, pen, remote or gaze: no control relies on hover. */
+    @media (hover: none) {
+      .btn:hover, .review-card:hover, .stamp:hover { transform: none; }
+      .btn:hover { box-shadow: var(--shadow-sm); }
     }
 
     /* People who ask for more contrast get plain black on white-ish
@@ -533,7 +627,7 @@
       </div>
     </div>
     <aside class="ticket" aria-labelledby="ticket-h">
-      <a class="stamp" href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b class="five-total">464</b><span>five-star<br>reviews</span></a>
+      <a class="stamp" href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><b class="five-total">464</b><span>five-star <br>reviews</span></a>
       <h2 id="ticket-h">Today at Russ</h2>
       <dl>
         <div><dt>Hours</dt><dd id="today-hours">Monday to Saturday, from 11 AM</dd></div>
@@ -584,13 +678,13 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>4 Pc. Catfish</td><td>$12.99</td></tr>
-          <tr><td>6 Pc. Catfish</td><td>$14.99</td></tr>
-          <tr><td>Catfish (4) &amp; Shrimp (6)</td><td>$17.99</td></tr>
-          <tr><td>Fish &amp; Boneless Chicken Combo</td><td>$12.99</td></tr>
-          <tr><td>Blackened Catfish Dinner</td><td>$12.99</td></tr>
-          <tr><td>Fried Shrimp Dinner<br><span class="m-desc">6 pieces of fried shrimp</span></td><td>$12.99</td></tr>
-          <tr><td>Family Catch<br><span class="m-desc">Serves 4&ndash;6 &middot; 1 lb catfish, pint mashed potatoes &amp; gravy or family fries, quart brown beans, quart coleslaw, dozen hushpuppies</span></td><td>$44.99</td></tr>
+          <tr><th scope="row">4 Pc. Catfish</th><td>$12.99</td></tr>
+          <tr><th scope="row">6 Pc. Catfish</th><td>$14.99</td></tr>
+          <tr><th scope="row">Catfish (4) &amp; Shrimp (6)</th><td>$17.99</td></tr>
+          <tr><th scope="row">Fish &amp; Boneless Chicken Combo</th><td>$12.99</td></tr>
+          <tr><th scope="row">Blackened Catfish Dinner</th><td>$12.99</td></tr>
+          <tr><th scope="row">Fried Shrimp Dinner<br><span class="m-desc">6 pieces of fried shrimp</span></th><td>$12.99</td></tr>
+          <tr><th scope="row">Family Catch<br><span class="m-desc">Serves 4&ndash;6 &middot; 1 lb catfish, pint mashed potatoes &amp; gravy or family fries, quart brown beans, quart coleslaw, dozen hushpuppies</span></th><td>$44.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -602,12 +696,12 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>2 Pc. Chicken<br><span class="m-desc">Breast &amp; leg</span></td><td>$10.49</td></tr>
-          <tr><td>3 Pc. Chicken<br><span class="m-desc">Breast, leg &amp; thigh</span></td><td>$11.49</td></tr>
-          <tr><td>4 Wing Dinner</td><td>$10.49</td></tr>
-          <tr><td>Boneless Chicken<br><span class="m-desc">Grilled or crispy &middot; Add gravy +$0.99</span></td><td>$11.49</td></tr>
-          <tr><td>Boneless Family Dinner<br><span class="m-desc">Serves 4&ndash;6 &middot; 12 strips, mashed potatoes &amp; gravy or family fries, coleslaw, brown beans, 4 rolls</span></td><td>$32.99</td></tr>
-          <tr><td>8 Pc. Chicken Pack<br><span class="m-desc">Serves 4&ndash;6 &middot; 8 bone-in pieces, mashed potatoes &amp; gravy or family fries, brown beans, coleslaw, 4 rolls</span></td><td>$32.99</td></tr>
+          <tr><th scope="row">2 Pc. Chicken<br><span class="m-desc">Breast &amp; leg</span></th><td>$10.49</td></tr>
+          <tr><th scope="row">3 Pc. Chicken<br><span class="m-desc">Breast, leg &amp; thigh</span></th><td>$11.49</td></tr>
+          <tr><th scope="row">4 Wing Dinner</th><td>$10.49</td></tr>
+          <tr><th scope="row">Boneless Chicken<br><span class="m-desc">Grilled or crispy &middot; Add gravy +$0.99</span></th><td>$11.49</td></tr>
+          <tr><th scope="row">Boneless Family Dinner<br><span class="m-desc">Serves 4&ndash;6 &middot; 12 strips, mashed potatoes &amp; gravy or family fries, coleslaw, brown beans, 4 rolls</span></th><td>$32.99</td></tr>
+          <tr><th scope="row">8 Pc. Chicken Pack<br><span class="m-desc">Serves 4&ndash;6 &middot; 8 bone-in pieces, mashed potatoes &amp; gravy or family fries, brown beans, coleslaw, 4 rolls</span></th><td>$32.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -619,11 +713,11 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Chicken Fried Steak Dinner</td><td>$10.99</td></tr>
-          <tr><td>Hamburger Steak<br><span class="m-desc">Grilled onions &amp; brown gravy &middot; Add mushrooms +$0.99</span></td><td>$10.99</td></tr>
-          <tr><td>Pork Chop Dinner<br><span class="m-desc">Grilled or fried</span></td><td>$11.99</td></tr>
-          <tr><td>BBQ Chicken Dinner<br><span class="m-desc">Grilled breast, monterey jack, BBQ sauce, jalape&ntilde;os, onion rings</span></td><td>$10.99</td></tr>
-          <tr><td>Open Face Sandwich<br><span class="m-desc">Beef patty &amp; fries on bun smothered in brown gravy</span></td><td>$10.99</td></tr>
+          <tr><th scope="row">Chicken Fried Steak Dinner</th><td>$10.99</td></tr>
+          <tr><th scope="row">Hamburger Steak<br><span class="m-desc">Grilled onions &amp; brown gravy &middot; Add mushrooms +$0.99</span></th><td>$10.99</td></tr>
+          <tr><th scope="row">Pork Chop Dinner<br><span class="m-desc">Grilled or fried</span></th><td>$11.99</td></tr>
+          <tr><th scope="row">BBQ Chicken Dinner<br><span class="m-desc">Grilled breast, monterey jack, BBQ sauce, jalape&ntilde;os, onion rings</span></th><td>$10.99</td></tr>
+          <tr><th scope="row">Open Face Sandwich<br><span class="m-desc">Beef patty &amp; fries on bun smothered in brown gravy</span></th><td>$10.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -635,9 +729,9 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>3 Piece Fish</td><td>$8.99</td></tr>
-          <tr><td>3 Piece Boneless Chicken</td><td>$8.99</td></tr>
-          <tr><td>1 Pork Chop<br><span class="m-desc">Grilled or fried</span></td><td>$8.99</td></tr>
+          <tr><th scope="row">3 Piece Fish</th><td>$8.99</td></tr>
+          <tr><th scope="row">3 Piece Boneless Chicken</th><td>$8.99</td></tr>
+          <tr><th scope="row">1 Pork Chop<br><span class="m-desc">Grilled or fried</span></th><td>$8.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -648,19 +742,19 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Chicken Sandwich<br><span class="m-desc">Crispy or grilled</span></td><td>$7.99</td></tr>
-          <tr><td>Chicken Fried Steak Sandwich</td><td>$8.99</td></tr>
-          <tr><td>Hot Ham &amp; Cheese</td><td>$6.99</td></tr>
-          <tr><td>Grilled Cheese</td><td>$5.99</td></tr>
-          <tr><td>Catfish Po'Boy</td><td>$8.99</td></tr>
-          <tr><td>BLT</td><td>$6.99</td></tr>
-          <tr><td>Bacon Grilled Cheese</td><td>$7.99</td></tr>
-          <tr><td>Club Sandwich</td><td>$9.99</td></tr>
-          <tr><td>Hamburger</td><td>$6.99</td></tr>
-          <tr><td>Cheeseburger</td><td>$7.99</td></tr>
-          <tr><td>Bacon Cheeseburger</td><td>$8.99</td></tr>
-          <tr><td>Cheeseburger 2X<br><span class="m-desc">Double meat, double cheese</span></td><td>$9.99</td></tr>
-          <tr><td>Bacon Cheeseburger 2X<br><span class="m-desc">Double meat, double cheese, double bacon</span></td><td>$10.99</td></tr>
+          <tr><th scope="row">Chicken Sandwich<br><span class="m-desc">Crispy or grilled</span></th><td>$7.99</td></tr>
+          <tr><th scope="row">Chicken Fried Steak Sandwich</th><td>$8.99</td></tr>
+          <tr><th scope="row">Hot Ham &amp; Cheese</th><td>$6.99</td></tr>
+          <tr><th scope="row">Grilled Cheese</th><td>$5.99</td></tr>
+          <tr><th scope="row">Catfish Po'Boy</th><td>$8.99</td></tr>
+          <tr><th scope="row">BLT</th><td>$6.99</td></tr>
+          <tr><th scope="row">Bacon Grilled Cheese</th><td>$7.99</td></tr>
+          <tr><th scope="row">Club Sandwich</th><td>$9.99</td></tr>
+          <tr><th scope="row">Hamburger</th><td>$6.99</td></tr>
+          <tr><th scope="row">Cheeseburger</th><td>$7.99</td></tr>
+          <tr><th scope="row">Bacon Cheeseburger</th><td>$8.99</td></tr>
+          <tr><th scope="row">Cheeseburger 2X<br><span class="m-desc">Double meat, double cheese</span></th><td>$9.99</td></tr>
+          <tr><th scope="row">Bacon Cheeseburger 2X<br><span class="m-desc">Double meat, double cheese, double bacon</span></th><td>$10.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -671,11 +765,11 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>American Burger<br><span class="m-desc">Two beef patties, kielbasa sausage, pepper jack &amp; BBQ sauce</span></td><td>$10.99</td></tr>
-          <tr><td>Patty Melt<br><span class="m-desc">Grilled onions &amp; Swiss on wheat bread</span></td><td>$7.49</td></tr>
-          <tr><td>Monterey Jack Chicken<br><span class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</span></td><td>$8.99</td></tr>
-          <tr><td>Monterey Jack Burger<br><span class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</span></td><td>$7.99</td></tr>
-          <tr><td>Mushroom &amp; Swiss Burger<br><span class="m-desc">Swiss, mushrooms &amp; mayo</span></td><td>$7.99</td></tr>
+          <tr><th scope="row">American Burger<br><span class="m-desc">Two beef patties, kielbasa sausage, pepper jack &amp; BBQ sauce</span></th><td>$10.99</td></tr>
+          <tr><th scope="row">Patty Melt<br><span class="m-desc">Grilled onions &amp; Swiss on wheat bread</span></th><td>$7.49</td></tr>
+          <tr><th scope="row">Monterey Jack Chicken<br><span class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</span></th><td>$8.99</td></tr>
+          <tr><th scope="row">Monterey Jack Burger<br><span class="m-desc">Bacon, pepper jack, jalape&ntilde;os, veggies optional</span></th><td>$7.99</td></tr>
+          <tr><th scope="row">Mushroom &amp; Swiss Burger<br><span class="m-desc">Swiss, mushrooms &amp; mayo</span></th><td>$7.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -686,12 +780,12 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Jalape&ntilde;o Cheese Bites</td><td>$7.49</td></tr>
-          <tr><td>Fried Mushrooms</td><td>$8.49</td></tr>
-          <tr><td>Bacon Cheese Fries</td><td>$7.49</td></tr>
-          <tr><td>Fried Pickle Slices</td><td>$7.49</td></tr>
-          <tr><td>Country Fries<br><span class="m-desc">Golden fries smothered in gravy</span></td><td>$7.49</td></tr>
-          <tr><td>Sampler<br><span class="m-desc">Fried Mushrooms, Pickle Slices &amp; Jalape&ntilde;o Cheese Bites</span></td><td>$10.49</td></tr>
+          <tr><th scope="row">Jalape&ntilde;o Cheese Bites</th><td>$7.49</td></tr>
+          <tr><th scope="row">Fried Mushrooms</th><td>$8.49</td></tr>
+          <tr><th scope="row">Bacon Cheese Fries</th><td>$7.49</td></tr>
+          <tr><th scope="row">Fried Pickle Slices</th><td>$7.49</td></tr>
+          <tr><th scope="row">Country Fries<br><span class="m-desc">Golden fries smothered in gravy</span></th><td>$7.49</td></tr>
+          <tr><th scope="row">Sampler<br><span class="m-desc">Fried Mushrooms, Pickle Slices &amp; Jalape&ntilde;o Cheese Bites</span></th><td>$10.49</td></tr>
           </tbody>
           </table>
         </div>
@@ -702,9 +796,9 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Chicken Salad<br><span class="m-desc">Grilled or crispy</span></td><td>$11.99</td></tr>
-          <tr><td>Chef Salad</td><td>$10.99</td></tr>
-          <tr><td>Taco Salad<br><span class="m-desc">Beef or chicken</span></td><td>$11.99</td></tr>
+          <tr><th scope="row">Chicken Salad<br><span class="m-desc">Grilled or crispy</span></th><td>$11.99</td></tr>
+          <tr><th scope="row">Chef Salad</th><td>$10.99</td></tr>
+          <tr><th scope="row">Taco Salad<br><span class="m-desc">Beef or chicken</span></th><td>$11.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -716,20 +810,20 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Tater Tots</td><td>$3.49</td></tr>
-          <tr><td>Coleslaw</td><td>$3.49</td></tr>
-          <tr><td>French Fries</td><td>$3.49</td></tr>
-          <tr><td>Fried Okra</td><td>$3.49</td></tr>
-          <tr><td>Mashed Potatoes</td><td>$3.49</td></tr>
-          <tr><td>Onion Rings</td><td>$3.49</td></tr>
-          <tr><td>Garden Salad</td><td>$3.49</td></tr>
-          <tr><td>Brown Beans</td><td>$3.49</td></tr>
-          <tr><td>Pasta Salad</td><td>$3.49</td></tr>
-          <tr><td>Cottage Cheese</td><td>$3.49</td></tr>
-          <tr><td>Jalape&ntilde;o Hushpuppies</td><td>$3.49</td></tr>
-          <tr><td>Veggie of the Day</td><td>$3.49</td></tr>
-          <tr><td>Baked Potato</td><td>$3.49</td></tr>
-          <tr><td>Loaded Baked Potato</td><td>+$2.49</td></tr>
+          <tr><th scope="row">Tater Tots</th><td>$3.49</td></tr>
+          <tr><th scope="row">Coleslaw</th><td>$3.49</td></tr>
+          <tr><th scope="row">French Fries</th><td>$3.49</td></tr>
+          <tr><th scope="row">Fried Okra</th><td>$3.49</td></tr>
+          <tr><th scope="row">Mashed Potatoes</th><td>$3.49</td></tr>
+          <tr><th scope="row">Onion Rings</th><td>$3.49</td></tr>
+          <tr><th scope="row">Garden Salad</th><td>$3.49</td></tr>
+          <tr><th scope="row">Brown Beans</th><td>$3.49</td></tr>
+          <tr><th scope="row">Pasta Salad</th><td>$3.49</td></tr>
+          <tr><th scope="row">Cottage Cheese</th><td>$3.49</td></tr>
+          <tr><th scope="row">Jalape&ntilde;o Hushpuppies</th><td>$3.49</td></tr>
+          <tr><th scope="row">Veggie of the Day</th><td>$3.49</td></tr>
+          <tr><th scope="row">Baked Potato</th><td>$3.49</td></tr>
+          <tr><th scope="row">Loaded Baked Potato</th><td>+$2.49</td></tr>
           </tbody>
           </table>
         </div>
@@ -740,14 +834,14 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Fish (1)</td><td>$2.49</td></tr>
-          <tr><td>Boneless Strip (1)</td><td>$2.49</td></tr>
-          <tr><td>Shrimp (1)</td><td>$2.49</td></tr>
-          <tr><td>Beef Patty (1)</td><td>$2.49</td></tr>
-          <tr><td>Baked Potato</td><td>$4.99</td></tr>
-          <tr><td>Onions</td><td>$0.99</td></tr>
-          <tr><td>Side of Gravy</td><td>$1.49</td></tr>
-          <tr><td>Ranch (8 oz.)</td><td>$1.99</td></tr>
+          <tr><th scope="row">Fish (1)</th><td>$2.49</td></tr>
+          <tr><th scope="row">Boneless Strip (1)</th><td>$2.49</td></tr>
+          <tr><th scope="row">Shrimp (1)</th><td>$2.49</td></tr>
+          <tr><th scope="row">Beef Patty (1)</th><td>$2.49</td></tr>
+          <tr><th scope="row">Baked Potato</th><td>$4.99</td></tr>
+          <tr><th scope="row">Onions</th><td>$0.99</td></tr>
+          <tr><th scope="row">Side of Gravy</th><td>$1.49</td></tr>
+          <tr><th scope="row">Ranch (8 oz.)</th><td>$1.99</td></tr>
           </tbody>
           </table>
         </div>
@@ -758,13 +852,13 @@
           <table class="m-table">
           <thead class="vh"><tr><th scope="col">Item</th><th scope="col">Price</th></tr></thead>
           <tbody>
-          <tr><td>Chocolate Meringue</td><td>$4.99</td></tr>
-          <tr><td>Cobbler<br><span class="m-desc">Add ice cream +$1.49</span></td><td>$4.99</td></tr>
-          <tr><td>Coconut Cr&egrave;me Pie</td><td>$4.99</td></tr>
-          <tr><td>Ice Cream</td><td>$1.49</td></tr>
-          <tr><td>Tea<br><span class="m-desc">16 oz. / 32 oz.</span></td><td>$2.89 / $3.29</td></tr>
-          <tr><td>Soda<br><span class="m-desc">16 oz. / 32 oz.</span></td><td>$2.89 / $3.29</td></tr>
-          <tr><td>Coffee</td><td>$2.29</td></tr>
+          <tr><th scope="row">Chocolate Meringue</th><td>$4.99</td></tr>
+          <tr><th scope="row">Cobbler<br><span class="m-desc">Add ice cream +$1.49</span></th><td>$4.99</td></tr>
+          <tr><th scope="row">Coconut Cr&egrave;me Pie</th><td>$4.99</td></tr>
+          <tr><th scope="row">Ice Cream</th><td>$1.49</td></tr>
+          <tr><th scope="row">Tea<br><span class="m-desc">16 oz. / 32 oz.</span></th><td>$2.89 / $3.29</td></tr>
+          <tr><th scope="row">Soda<br><span class="m-desc">16 oz. / 32 oz.</span></th><td>$2.89 / $3.29</td></tr>
+          <tr><th scope="row">Coffee</th><td>$2.29</td></tr>
           </tbody>
           </table>
         </div>
@@ -826,47 +920,35 @@
     <p class="reviews-count"><span class="five-total">464</span> five-star reviews</p>
     <p class="reviews-source">444 on Google, 15 on Yelp and 5 on MenuPix, counted <time datetime="2026-11-30">November 30, 2026</time>.</p>
     <div class="reviews-grid">
-      <article>
-        <a href="https://share.google/IngEXfzL92NriJYkP" target="_blank" rel="noopener" class="review-card" aria-label="Read Candi Kellar's Google review">
+      <article class="review-card">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">What a great place to eat. Very nostalgic! But the food is the best part! Friendly service and fresh cooked food!</p>
-        <div class="review-byline">Candi Kellar <time class="review-date" datetime="2026-01"></time> <span class="review-src">&middot; Google</span></div>
-      </a>
+        <p class="review-byline"><a class="review-link" href="https://share.google/IngEXfzL92NriJYkP" target="_blank" rel="noopener">Candi Kellar<span class="vh">, read this review on Google (opens in a new tab)</span></a> <time class="review-date" datetime="2026-01"></time> <span class="review-src">&middot; Google</span></p>
       </article>
-      <article>
-        <a href="https://maps.app.goo.gl/56fbFnpvfzbgdtMz5" target="_blank" rel="noopener" class="review-card" aria-label="Read Kat Evans' Google review">
+      <article class="review-card">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Fried Food at it&rsquo;s Best. Never have had an old dirty oil taste no matter the time. I find that exceptional for a smaller place. My most loved feature is that they have Senior Specials on the Menu! Onion Rings are awesome!</p>
-        <div class="review-byline">Kat Evans <time class="review-date" datetime="2026-01"></time> <span class="review-src">&middot; Google</span></div>
-      </a>
+        <p class="review-byline"><a class="review-link" href="https://maps.app.goo.gl/56fbFnpvfzbgdtMz5" target="_blank" rel="noopener">Kat Evans<span class="vh">, read this review on Google (opens in a new tab)</span></a> <time class="review-date" datetime="2026-01"></time> <span class="review-src">&middot; Google</span></p>
       </article>
-      <article>
-        <a href="https://share.google/LUNXFUoMXACmjIBmY" target="_blank" rel="noopener" class="review-card" aria-label="Read Spike Speedwell's Google review">
+      <article class="review-card">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">There are always customers at Russ Restaurant every time we drive through Wagoner. Now I know why. Excellent food, friendly service, cozy clean little building. Today&rsquo;s special was chicken fried chicken with mashed potatoes and cream gravy, and fried okra. It was excellent!</p>
-        <div class="review-byline">Spike Speedwell <time class="review-date" datetime="2025-01"></time> <span class="review-src">&middot; Google</span></div>
-      </a>
+        <p class="review-byline"><a class="review-link" href="https://share.google/LUNXFUoMXACmjIBmY" target="_blank" rel="noopener">Spike Speedwell<span class="vh">, read this review on Google (opens in a new tab)</span></a> <time class="review-date" datetime="2025-01"></time> <span class="review-src">&middot; Google</span></p>
       </article>
-      <article>
-        <a href="https://share.google/YLnp5ZkYNXTFygbYP" target="_blank" rel="noopener" class="review-card" aria-label="Read J F's Google review">
+      <article class="review-card">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Wonderful restaurant, first visit as I was passing through town. Very friendly service and really good tea. I tried the chicken fried steak, with fried okra and a loaded baked potato. Excellent all the way around. Loved it!!</p>
-        <div class="review-byline">J F <time class="review-date" datetime="2025-01"></time> <span class="review-src">&middot; Google</span></div>
-      </a>
+        <p class="review-byline"><a class="review-link" href="https://share.google/YLnp5ZkYNXTFygbYP" target="_blank" rel="noopener">J F<span class="vh">, read this review on Google (opens in a new tab)</span></a> <time class="review-date" datetime="2025-01"></time> <span class="review-src">&middot; Google</span></p>
       </article>
-      <article>
-        <a href="https://share.google/CZEWGw7AKfxKfepkK" target="_blank" rel="noopener" class="review-card" aria-label="Read Scott Keele's Google review">
+      <article class="review-card">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">We called ahead and reserved seating for over 20 people! Super accommodating, had everything ready before we arrived. The food is fresh and just what you'd expect a country diner to offer. You get a lot of food for the money, for sure.</p>
-        <div class="review-byline">Scott Keele <time class="review-date" datetime="2021-11"></time> <span class="review-src">&middot; Google</span></div>
-      </a>
+        <p class="review-byline"><a class="review-link" href="https://share.google/CZEWGw7AKfxKfepkK" target="_blank" rel="noopener">Scott Keele<span class="vh">, read this review on Google (opens in a new tab)</span></a> <time class="review-date" datetime="2021-11"></time> <span class="review-src">&middot; Google</span></p>
       </article>
-      <article>
-        <a href="https://maps.app.goo.gl/VJBiSmAQ3dspfWWp9" target="_blank" rel="noopener" class="review-card" aria-label="Read Mrs. LC's Google review">
+      <article class="review-card">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Yes this food tastes just as good as it looks! Everything we had was so delicious, just like home cooking. Restaurant is very clean and well decorated. Skylie was our waitress and one of the best I ever had.</p>
-        <div class="review-byline">Mrs. LC <time class="review-date" datetime="2019-11"></time> <span class="review-src">&middot; Google</span></div>
-      </a>
+        <p class="review-byline"><a class="review-link" href="https://maps.app.goo.gl/VJBiSmAQ3dspfWWp9" target="_blank" rel="noopener">Mrs. LC<span class="vh">, read this review on Google (opens in a new tab)</span></a> <time class="review-date" datetime="2019-11"></time> <span class="review-src">&middot; Google</span></p>
       </article>
     </div>
     <p class="reviews-note" id="reviews-note" hidden></p>
@@ -899,9 +981,12 @@
   <a href="tel:+19182017000" class="phone-modal-number">(918) 201-7000</a>
 </dialog>
 
+<!-- Each feature is its own script: if an older browser fails on
+     one, the rest still run, and the page works with none of them. -->
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
-
+</script>
+<script>
 /* Menu structured data for search engines, built from the menu on
    this page rather than kept as a second hand-typed copy. */
 (function(){
@@ -932,7 +1017,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     document.head.appendChild(tag);
   } catch (e) {}
 })();
-
+</script>
+<script>
 /* Menu disclosures. On a wide screen there is room for the whole
    menu, so every category starts open. A "jump to" link opens the
    category it points at. Printing opens everything. */
@@ -945,7 +1031,8 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   }));
   window.addEventListener('beforeprint', () => cats.forEach(c => { c.open = true; }));
 })();
-
+</script>
+<script>
 function reviewAge(yearMonth) {
   const now = new Date();
   const [y, m] = yearMonth.split('-').map(Number);
@@ -960,7 +1047,8 @@ function reviewAge(yearMonth) {
 document.querySelectorAll('time.review-date').forEach(t => {
   t.textContent = '\u00B7 ' + reviewAge(t.getAttribute('datetime'));
 });
-
+</script>
+<script>
 /* The full archive of five-star reviews lives in reviews.json. It is
    only fetched when someone asks for more, then shown a dozen at a
    time in the same card format as the six above. Review text is
@@ -983,11 +1071,7 @@ document.querySelectorAll('time.review-date').forEach(t => {
   }
   function card(r) {
     const source = SOURCES[r.source] || r.source;
-    const article = el('article');
-    const a = el('a', 'review-card');
-    a.href = /^https:\/\//.test(r.url) ? r.url : '#reviews';
-    a.target = '_blank'; a.rel = 'noopener';
-    a.setAttribute('aria-label', 'Read ' + r.author + '\u2019s ' + source + ' review');
+    const article = el('article', 'review-card');
     const stars = el('div', 'review-stars');
     stars.setAttribute('role', 'img'); stars.setAttribute('aria-label', '5 stars');
     for (let i = 0; i < 5; i++) {
@@ -997,12 +1081,17 @@ document.querySelectorAll('time.review-date').forEach(t => {
       path.setAttribute('d', 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z');
       svg.appendChild(path); stars.appendChild(svg);
     }
-    const byline = el('div', 'review-byline', r.author + ' ');
+    const link = el('a', 'review-link', r.author);
+    link.href = /^https:\/\//.test(r.url) ? r.url : '#reviews';
+    link.target = '_blank'; link.rel = 'noopener';
+    link.appendChild(el('span', 'vh', ', read this review on ' + source + ' (opens in a new tab)'));
+    const byline = el('p', 'review-byline');
     const time = el('time', 'review-date', '\u00B7 ' + reviewAge(r.posted));
     time.setAttribute('datetime', r.posted);
-    byline.append(time, ' ', el('span', 'review-src', '\u00B7 ' + source));
-    a.append(stars, el('p', 'review-text', r.text), byline);
-    article.appendChild(a);
+    byline.appendChild(link); byline.appendChild(document.createTextNode(' '));
+    byline.appendChild(time); byline.appendChild(document.createTextNode(' '));
+    byline.appendChild(el('span', 'review-src', '\u00B7 ' + source));
+    article.appendChild(stars); article.appendChild(el('p', 'review-text', r.text)); article.appendChild(byline);
     return article;
   }
   function showBatch() {
@@ -1034,7 +1123,8 @@ document.querySelectorAll('time.review-date').forEach(t => {
     });
   });
 })();
-
+</script>
+<script>
 /* "Open now" line. Reads the hours table on this page (so there is
    one place to change the hours) and always uses Wagoner's clock,
    not the visitor's. It knows nothing about holidays. */
@@ -1089,7 +1179,8 @@ document.querySelectorAll('time.review-date').forEach(t => {
   update();
   setInterval(update, 60000);
 })();
-
+</script>
+<script>
 (function(){
   /* Pull the featured quote from the review grid's own markup instead
      of keeping a second hardcoded copy of the same six reviews — two
@@ -1099,11 +1190,12 @@ document.querySelectorAll('time.review-date').forEach(t => {
   const cards = document.querySelectorAll('.review-card');
   const card = cards[Math.floor(Math.random() * cards.length)];
   const text = card.querySelector('.review-text').textContent;
-  const name = card.querySelector('.review-byline').childNodes[0].textContent.trim();
+  const name = card.querySelector('.review-link').childNodes[0].textContent.trim();
   document.getElementById('fr-text').textContent = text;
   document.getElementById('fr-byline').textContent = name;
 })();
-
+</script>
+<script>
 /* The hours/location address link defaults to Google Maps — works
    everywhere, including with JS disabled — and swaps to its own
    Apple Maps URL when the device is actually an Apple one. */
@@ -1118,7 +1210,8 @@ document.querySelectorAll('time.review-date').forEach(t => {
     });
   }
 })();
-
+</script>
+<script>
 /* Desktop has no dialer to hand a tel: link off to, so the CTA
    bar's Call Now opens a simple dialog with the number instead.
    Detected by pointer/hover capability rather than viewport width,
@@ -1133,6 +1226,7 @@ document.querySelectorAll('time.review-date').forEach(t => {
 
   callBtns.forEach(btn => btn.addEventListener('click', (e) => {
     if (!isDesktop()) return;
+    if (!modal.showModal) return; /* older browsers: let the tel: link through */
     e.preventDefault();
     modal.showModal();
   }));
@@ -1141,7 +1235,8 @@ document.querySelectorAll('time.review-date').forEach(t => {
     if (e.target === modal) modal.close();
   });
 })();
-
+</script>
+<script>
 /* The hero "ticket" shows today's hours, read from the same hours
    table as everything else. */
 (function(){
@@ -1150,6 +1245,5 @@ document.querySelectorAll('time.review-date').forEach(t => {
   if (row && out) out.textContent = row.cells[0].textContent.trim() + ': ' + row.cells[1].textContent.trim();
 })();
 </script>
-
 </body>
 </html>
