@@ -280,6 +280,11 @@
       margin-bottom: var(--s3);
     }
     .open-status[hidden] { display: none; }
+    .hero-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s1); margin-bottom: var(--s3); }
+    .hero-pills .status-pill { margin-bottom: 0; }
+    .stars-pill { text-decoration: none; transition: background 0.2s; }
+    .stars-pill:hover { background: var(--tint-deep); }
+    .stars-pill svg { width: 14px; height: 14px; fill: var(--cornmeal); flex-shrink: 0; }
     .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
     .open-status.is-closed .status-dot { background: var(--cornmeal); }
 
@@ -422,11 +427,14 @@
     /* ── REVIEWS ── */
     .reviews { padding: var(--section) 0 0; }
     .reviews .section-h { margin-bottom: var(--s2); }
-    .reviews-source {
-      display: flex; align-items: center; gap: var(--s1);
-      font-size: 15px; color: var(--slate); margin-bottom: var(--s5);
+    .reviews-count {
+      font-size: 24px; line-height: 32px; font-weight: 700; letter-spacing: -0.025em;
     }
-    .reviews-source svg { width: 16px; height: 16px; }
+    .reviews-count .five-total { color: var(--teal); }
+    .reviews-source { font-size: 15px; color: var(--slate); margin-bottom: var(--s5); }
+    .review-src { color: var(--slate); font-weight: 400; }
+    .reviews-note { color: var(--slate); font-size: 15px; text-align: center; margin-top: var(--s4); }
+    .reviews-note[hidden], #more-reviews[hidden] { display: none; }
     .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); align-items: start; }
     .review-card {
       display: block; text-decoration: none; color: inherit;
@@ -440,7 +448,7 @@
     .review-text { margin-bottom: var(--s2); }
     .review-byline { font-size: 15px; font-weight: 600; }
     .review-date { color: var(--slate); font-weight: 400; margin-left: 4px; }
-    .reviews-more { margin-top: var(--s4); text-align: center; }
+    .reviews-more { margin-top: var(--s4); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s2); }
 
     /* ── FOOTER ── */
     footer {
@@ -550,7 +558,10 @@
 
 <header class="hero" id="top">
   <div class="hero-inner">
-    <p class="status-pill open-status" hidden><span class="status-dot" aria-hidden="true"></span><span class="status-text"></span></p>
+    <div class="hero-pills">
+      <p class="status-pill open-status" hidden><span class="status-dot" aria-hidden="true"></span><span class="status-text"></span></p>
+      <a class="status-pill stars-pill" href="#reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><span><span class="five-total">459</span> five-star reviews</span></a>
+    </div>
     <h1>
       <span class="hero-name">Russ Restaurant <span class="hero-place">Wagoner, Oklahoma</span></span>
       <span class="hero-line">Good home cooking.</span>
@@ -843,52 +854,57 @@
 <section class="reviews" id="reviews" aria-labelledby="reviews-h">
   <div class="wrap">
     <h2 id="reviews-h" class="section-h reveal">What people say.</h2>
-    <p class="reviews-source reveal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Verified Google reviews</p>
+    <p class="reviews-count reveal"><span class="five-total">459</span> five-star reviews</p>
+    <p class="reviews-source reveal">444 on Google and 15 on Yelp, counted <time datetime="2026-11-30">November 30, 2026</time>.</p>
     <div class="reviews-grid">
       <article>
         <a href="https://share.google/IngEXfzL92NriJYkP" target="_blank" rel="noopener" class="review-card" aria-label="Read Candi Kellar's Google review">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">What a great place to eat. Very nostalgic! But the food is the best part! Friendly service and fresh cooked food!</p>
-        <div class="review-byline">Candi Kellar <time class="review-date" datetime="2026-02"></time></div>
+        <div class="review-byline">Candi Kellar <time class="review-date" datetime="2026-01"></time> <span class="review-src">&middot; Google</span></div>
       </a>
       </article>
       <article>
         <a href="https://maps.app.goo.gl/56fbFnpvfzbgdtMz5" target="_blank" rel="noopener" class="review-card" aria-label="Read Kat Evans' Google review">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Fried Food at it&rsquo;s Best. Never have had an old dirty oil taste no matter the time. I find that exceptional for a smaller place. My most loved feature is that they have Senior Specials on the Menu! Onion Rings are awesome!</p>
-        <div class="review-byline">Kat Evans <time class="review-date" datetime="2026-02"></time></div>
+        <div class="review-byline">Kat Evans <time class="review-date" datetime="2026-01"></time> <span class="review-src">&middot; Google</span></div>
       </a>
       </article>
       <article>
         <a href="https://share.google/LUNXFUoMXACmjIBmY" target="_blank" rel="noopener" class="review-card" aria-label="Read Spike Speedwell's Google review">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">There are always customers at Russ Restaurant every time we drive through Wagoner. Now I know why. Excellent food, friendly service, cozy clean little building. Today&rsquo;s special was chicken fried chicken with mashed potatoes and cream gravy, and fried okra. It was excellent!</p>
-        <div class="review-byline">Spike Speedwell <time class="review-date" datetime="2025-01"></time></div>
+        <div class="review-byline">Spike Speedwell <time class="review-date" datetime="2025-01"></time> <span class="review-src">&middot; Google</span></div>
       </a>
       </article>
       <article>
         <a href="https://share.google/YLnp5ZkYNXTFygbYP" target="_blank" rel="noopener" class="review-card" aria-label="Read J F's Google review">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Wonderful restaurant, first visit as I was passing through town. Very friendly service and really good tea. I tried the chicken fried steak, with fried okra and a loaded baked potato. Excellent all the way around. Loved it!!</p>
-        <div class="review-byline">J F <time class="review-date" datetime="2025-01"></time></div>
+        <div class="review-byline">J F <time class="review-date" datetime="2025-01"></time> <span class="review-src">&middot; Google</span></div>
       </a>
       </article>
       <article>
         <a href="https://share.google/CZEWGw7AKfxKfepkK" target="_blank" rel="noopener" class="review-card" aria-label="Read Scott Keele's Google review">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">We called ahead and reserved seating for over 20 people! Super accommodating, had everything ready before we arrived. The food is fresh and just what you'd expect a country diner to offer. You get a lot of food for the money, for sure.</p>
-        <div class="review-byline">Scott Keele <time class="review-date" datetime="2022-01"></time></div>
+        <div class="review-byline">Scott Keele <time class="review-date" datetime="2021-11"></time> <span class="review-src">&middot; Google</span></div>
       </a>
       </article>
       <article>
         <a href="https://maps.app.goo.gl/VJBiSmAQ3dspfWWp9" target="_blank" rel="noopener" class="review-card" aria-label="Read Mrs. LC's Google review">
         <div class="review-stars" role="img" aria-label="5 stars"><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div>
         <p class="review-text">Yes this food tastes just as good as it looks! Everything we had was so delicious, just like home cooking. Restaurant is very clean and well decorated. Skylie was our waitress and one of the best I ever had.</p>
-        <div class="review-byline">Mrs. LC <time class="review-date" datetime="2020-01"></time></div>
+        <div class="review-byline">Mrs. LC <time class="review-date" datetime="2019-11"></time> <span class="review-src">&middot; Google</span></div>
       </a>
       </article>
     </div>
-    <p class="reviews-more"><a href="https://g.page/r/CcfGXgInysVwEAE/review" target="_blank" rel="noopener" class="btn btn-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Leave a review on Google</a></p>
+    <p class="reviews-note" id="reviews-note" hidden></p>
+    <p class="reviews-more">
+      <button type="button" class="btn btn-primary" id="more-reviews" hidden>Show more reviews</button>
+      <a href="https://g.page/r/CcfGXgInysVwEAE/review" target="_blank" rel="noopener" class="btn btn-quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>Leave a review on Google</a>
+    </p>
   </div>
 </section>
 
@@ -981,19 +997,90 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 /* Review ages are worked out from each review's posting month, so
    "5 months ago" doesn't sit on the page going stale. Wording follows
    Google's own ("a year ago", "4 years ago"). */
-(function(){
+function reviewAge(yearMonth) {
   const now = new Date();
-  document.querySelectorAll('time.review-date').forEach(t => {
-    const [y, m] = t.getAttribute('datetime').split('-').map(Number);
-    const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
-    const years = Math.floor(months / 12);
-    let label;
-    if (months < 1) label = 'this month';
-    else if (months === 1) label = 'a month ago';
-    else if (months < 12) label = months + ' months ago';
-    else if (years === 1) label = 'a year ago';
-    else label = years + ' years ago';
-    t.textContent = '\u00B7 ' + label;
+  const [y, m] = yearMonth.split('-').map(Number);
+  const months = (now.getFullYear() - y) * 12 + (now.getMonth() + 1 - m);
+  const years = Math.floor(months / 12);
+  if (months < 1) return 'this month';
+  if (months === 1) return 'a month ago';
+  if (months < 12) return months + ' months ago';
+  if (years === 1) return 'a year ago';
+  return years + ' years ago';
+}
+document.querySelectorAll('time.review-date').forEach(t => {
+  t.textContent = '\u00B7 ' + reviewAge(t.getAttribute('datetime'));
+});
+
+/* The full archive of five-star reviews lives in reviews.json. It is
+   only fetched when someone asks for more, then shown a dozen at a
+   time in the same card format as the six above. Review text is
+   always inserted as plain text, never as HTML. */
+(function(){
+  const btn = document.getElementById('more-reviews');
+  const grid = document.querySelector('.reviews-grid');
+  const note = document.getElementById('reviews-note');
+  if (!btn || !grid || !window.fetch) return;
+  const BATCH = 12;
+  const SOURCES = { google: 'Google', yelp: 'Yelp' };
+  let queue = null, silent = 0;
+  btn.hidden = false;
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+  function card(r) {
+    const source = SOURCES[r.source] || r.source;
+    const article = el('article');
+    const a = el('a', 'review-card');
+    a.href = /^https:\/\//.test(r.url) ? r.url : '#reviews';
+    a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('aria-label', 'Read ' + r.author + '\u2019s ' + source + ' review');
+    const stars = el('div', 'review-stars');
+    stars.setAttribute('role', 'img'); stars.setAttribute('aria-label', '5 stars');
+    for (let i = 0; i < 5; i++) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', 'M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z');
+      svg.appendChild(path); stars.appendChild(svg);
+    }
+    const byline = el('div', 'review-byline', r.author + ' ');
+    const time = el('time', 'review-date', '\u00B7 ' + reviewAge(r.posted));
+    time.setAttribute('datetime', r.posted);
+    byline.append(time, ' ', el('span', 'review-src', '\u00B7 ' + source));
+    a.append(stars, el('p', 'review-text', r.text), byline);
+    article.appendChild(a);
+    return article;
+  }
+  function showBatch() {
+    const batch = queue.splice(0, BATCH);
+    const first = batch.length ? card(batch[0]) : null;
+    if (first) grid.appendChild(first);
+    batch.slice(1).forEach(r => grid.appendChild(card(r)));
+    if (first) { const link = first.querySelector('a'); link.focus({ preventScroll: true }); }
+    if (queue.length) {
+      btn.textContent = 'Show more reviews (' + queue.length + ' left)';
+    } else {
+      btn.hidden = true;
+      if (silent) { note.textContent = 'Plus ' + silent + ' more five-star ratings left without a written review.'; note.hidden = false; }
+    }
+  }
+  btn.addEventListener('click', () => {
+    if (queue) { showBatch(); return; }
+    btn.disabled = true; btn.textContent = 'Loading reviews\u2026';
+    fetch('reviews.json').then(res => { if (!res.ok) throw new Error(res.status); return res.json(); }).then(data => {
+      const rest = data.reviews.filter(r => !r.featured);
+      queue = rest.filter(r => r.text);
+      silent = rest.length - queue.length;
+      btn.disabled = false;
+      showBatch();
+    }).catch(() => {
+      btn.disabled = false; btn.textContent = 'Couldn\u2019t load reviews. Try again';
+    });
   });
 })();
 
