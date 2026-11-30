@@ -4,37 +4,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#841617">
+  <meta name="theme-color" content="#FAF8F5">
   <title>Page not found | Russ Restaurant</title>
-  <link rel="icon" type="image/png" sizes="144x144" href="/Images/favicon-144.png">
+  <link rel="icon" type="image/png" sizes="144x144" href="/Images/icon-144.png">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-      background: #FDF9D8; color: #120D0A; line-height: 1.6;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 17px; line-height: 24px;
+      background: #FAF8F5; color: #1C1B19;
+      -webkit-font-smoothing: antialiased;
       min-height: 100vh; display: flex; align-items: center; justify-content: center;
-      text-align: center; padding: 2rem;
+      text-align: center; padding: 24px;
     }
-    img { width: min(320px, 78vw); height: auto; margin-bottom: 1.5rem; }
-    h1 { font-size: 1.6rem; color: #841617; margin-bottom: 0.5rem; }
-    p { margin-bottom: 1.5rem; }
-    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    main { max-width: 560px; }
+    .name { font-weight: 600; letter-spacing: -0.01em; margin-bottom: 16px; }
+    h1 { font-size: clamp(40px, 9vw, 72px); line-height: 1.02; font-weight: 700; letter-spacing: -0.04em; }
+    .sub { font-size: 19px; line-height: 28px; color: #68655E; margin-top: 24px; }
+    .links { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 32px; }
     a.btn {
-      display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem;
-      border-radius: 999px; font-weight: 700; text-decoration: none; color: #fff; background: #841617;
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 0 24px; border-radius: 999px;
+      font-weight: 600; text-decoration: none;
+      color: #FAF8F5; background: #1E5F74; transition: background 0.2s;
     }
-    a.btn.alt { background: #120D0A; }
-    a.btn:focus-visible { outline: 2px solid #357371; outline-offset: 3px; }
+    a.btn:hover { background: #174B5C; }
+    a.btn.quiet { color: #1C1B19; background: rgba(28, 27, 25, 0.05); }
+    a.btn.quiet:hover { background: rgba(28, 27, 25, 0.09); }
+    a.btn:focus-visible { outline: 3px solid #1E5F74; outline-offset: 2px; }
+    @media (max-width: 480px) { a.btn { flex: 1 1 100%; } }
   </style>
 </head>
 <body>
   <main>
-    <img src="/Images/Russ.Sign-640.webp" width="1336" height="524" alt="Russ Restaurant — Good Home Cooking">
-    <h1>We couldn't find that page</h1>
-    <p>The menu, hours, and directions are all on our home page.</p>
+    <p class="name">Russ Restaurant</p>
+    <h1>We couldn&rsquo;t find that page.</h1>
+    <p class="sub">The menu, hours, and directions are all on the home page.</p>
     <div class="links">
       <a class="btn" href="/">Go to the home page</a>
-      <a class="btn alt" href="tel:+19182017000">Call (918) 201-7000</a>
+      <a class="btn quiet" href="tel:+19182017000">Call (918) 201-7000</a>
     </div>
   </main>
 </body>
